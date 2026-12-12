@@ -34,6 +34,7 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:700}
 .bubble{position:relative;background:#fff;border:2px solid var(--coral);border-radius:18px;padding:12px 16px;margin:18px 0 6px;font-size:16px}
 .bubble:before{content:"";position:absolute;top:-10px;left:28px;width:16px;height:16px;background:#fff;border-left:2px solid var(--coral);border-top:2px solid var(--coral);transform:rotate(45deg)}
 .bubble p{margin:8px 0}
+input.gap[type=text]{width:auto;max-width:100%;padding:4px 10px;border-radius:10px;text-align:center}
 @media(max-width:600px){header{gap:8px;padding:8px 12px}.logo{font-size:18px;flex:1 0 50%}nav{order:3;width:100%;display:flex;justify-content:space-between}main{padding:16px 14px 180px}h1{font-size:23px}
 .stop,.stop:nth-child(odd),.stop:nth-child(even){align-self:stretch;width:auto;margin:0}.ring{width:74px;height:74px}.ring span{width:60px;height:60px;font-size:28px}.card{padding:15px}.row .btn{padding:12px 16px}}
 .foot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}button{touch-action:manipulation}
@@ -533,7 +534,9 @@ function render(x){
    document.querySelectorAll("#ans .tile").forEach(b=>b.onclick=()=>{if(answered)return;const [t]=picked.splice(+b.dataset.n,1);document.querySelector(`[data-i="${t}"]`).classList.remove("used");draw()});ready(picked.length)};
   document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{if(answered)return;picked.push(+b.dataset.i);b.classList.add("used");draw()});
   if(k==="listenbuild")wireAudio(it.en);
- } else if(k==="translate"||k==="dictate"||k==="typeword"){
+ } else if(k==="translate"||k==="dictate"){
+  renderFill(x);
+ } else if(k==="typeword"){
   shell(k==="dictate"?"Typ wat je hoort":"Schrijf in het Engels",(k==="dictate"?`<p>${audioButtons}</p>`:`<div class="card text">${esc(it.nl)}</div>`)+`<input type="text" id="in" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Typ in het Engels">`);
   textInput();if(k==="dictate")wireAudio(it.en);
  } else if(k==="write") renderWrite(x);
@@ -626,31 +629,49 @@ async function selfCheck(x){
 
 /* ---------- vrij schrijven en spreken ---------- */
 const skipOpen=label=>{$("#skip").textContent=label;$("#skip").onclick=()=>{L.q.shift();L.total--;next()}};
-function writingChecks(t,it){
- const out=[],low=t.toLowerCase(),n=t.split(/[.!?]+/).filter(p=>p.trim().split(/\s+/).length>1).length;
- if(n<it.min)out.push(`Schrijf minstens ${it.min} zinnen (nu ${n}).`);
- const miss=it.need.filter(w=>!low.includes(w));if(miss.length)out.push(`Gebruik ook: <b>${miss.join(", ")}</b>.`);
- if(/(^|[^A-Za-z])i([^A-Za-z]|$)/.test(t))out.push("‘I’ (ik) schrijf je altijd met een hoofdletter, ook midden in een zin. Dat is een vaste Engelse regel.");
- if(/(^|[.!?]\s+)[a-z]/.test(t))out.push("Een nieuwe zin begint met een hoofdletter.");
- let m;
- if(m=low.match(/\b(he|she|it) (go|work|have|live|like|want|do|don't|make|take)\b/))if(!new RegExp("\\b(does|did|will|can|could|would|should|must)( not|n't)? "+m[0]).test(low))out.push(`Controleer ‘${m[0]}’: bij he/she/it (één persoon of ding) krijgt het werkwoord een s: goes, has, doesn't.`);
- if(m=low.match(/\bdid(n't| not)? (\w+ )?(went|saw|had|was|took|ate|bought|got)\b/))out.push(`Controleer ‘${m[0]}’: did geeft al aan dat het verleden tijd is, dus het werkwoord erna blijft heel (did go, niet did went).`);
- if(m=low.match(/\ba [aeio]\w+/))out.push(`‘${m[0]}’: voor een klinkerklank gebruik je an, omdat dat makkelijker uitspreekt.`);
- if(m=low.match(/\bmore \w+er than\b/))out.push(`‘${m[0]}’: -er betekent al ‘meer’, dus more erbij is dubbel.`);
- return out;
-}
 function selfRate(extra){
  $("#alt").innerHTML=`${extra}<p><button class="btn" id="y">Goed genoeg</button> <button class="btn ghost" id="n">Nog oefenen</button></p>`;
  $("#y").onclick=()=>grade(true,[]);$("#n").onclick=()=>grade(false,[]);
 }
 const modelHTML=it=>`<div class="rule"><b>Voorbeeld</b><br>${esc(it.model)}</div>`;
+const GW=/^(am|is|are|was|were|do|does|did|don't|doesn't|didn't|would|can|could|will|going|at|on|in|to|for|from|since|than|much|many|any|some|there|have|has)$/i;
+function pickBlanks(words){
+ const bare=words.map(w=>w.replace(/[.,?!]/g,""));
+ const g=bare.findIndex((w,i)=>i>0&&GW.test(w));
+ const long=bare.map((w,i)=>[w,i]).filter(([w,i])=>i!==g&&w.length>=4&&!(i>0&&/^[A-Z]/.test(w))&&!GW.test(w)).sort((a,b)=>b[0].length-a[0].length);
+ const out=[];if(g>=0)out.push(g);
+ if(long.length&&(words.length>5||!out.length))out.push(long[Math.random()*Math.min(3,long.length)|0][1]);
+ return out.length?out:[words.length-1];
+}
+function renderFill(x){
+ const it=x.item,words=it.en.split(" "),gaps=pickBlanks(words);
+ const html=words.map((w,i)=>{if(!gaps.includes(i))return esc(w);const m=w.match(/^(.*?)([.,?!]*)$/);
+  return `<input type="text" class="gap" data-i="${i}" placeholder="${esc(m[1][0])}…" size="${Math.max(5,m[1].length+1)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">${m[2]}`}).join(" ");
+ const listen=x.kind==="dictate";
+ shell(listen?"Luister en vul de ontbrekende woorden in":"Vul de ontbrekende woorden in",(listen?`<p>${audioButtons}</p>`:`<p class="mut">${esc(it.nl)}</p>`)+`<div class="card text" style="line-height:2.6">${html}</div>`);
+ const inputs=[...document.querySelectorAll(".gap")];
+ getAnswer=()=>inputs.every(i=>!i.value.trim())?"":words.map((w,n)=>{const f=inputs.find(i=>+i.dataset.i===n);return f?f.value.trim()+w.match(/[.,?!]*$/)[0]:w}).join(" ");
+ inputs.forEach(i=>i.oninput=()=>ready(inputs.every(f=>f.value.trim())));inputs[0].focus();
+ if(listen)wireAudio(it.en);
+}
 function renderWrite(x){
- const it=x.item;
- shell("Schrijfopdracht",`<div class="card text">${esc(it.task)}<br><span class="mut">Minstens ${it.min} zinnen. Gebruik: ${it.need.join(", ")}.</span></div>
- <textarea id="in" rows="7" spellcheck="false" autocorrect="off" style="font:inherit;width:100%;padding:14px;border-radius:14px;border:2px solid var(--line)"></textarea><div id="alt"></div>`);
- skipOpen("Sla over");const i=$("#in"),go=$("#go");i.oninput=()=>{go.disabled=!i.value.trim()};
- go.onclick=()=>{const c=writingChecks(i.value.trim(),it);
-  selfRate((c.length?c.map(t=>bubble(t)).join(""):`<div class="rule">De automatische controle vindt niets. Die ziet niet alle fouten.</div>`)+modelHTML(it)+`<p class="mut">Je kunt je tekst nog verbeteren en opnieuw controleren. Vergelijk daarna met het voorbeeld.</p>`)};
+ const it=x.item,parts=it.model.split(" "),bare=parts.map(w=>w.replace(/[.,?!]/g,""));
+ let gaps=[];
+ it.need.forEach(n=>{const i=bare.findIndex((w,j)=>w.toLowerCase()===n&&!gaps.includes(j));if(i>=0)gaps.push(i)});
+ shuffle(bare.map((w,i)=>i).filter(i=>bare[i].length>=5&&!/^[A-Z]/.test(bare[i]))).forEach(i=>{if(gaps.length<4&&!gaps.some(g=>bare[g].toLowerCase()===bare[i].toLowerCase()))gaps.push(i)});
+ gaps.sort((a,b)=>a-b);
+ const bank=shuffle(gaps.map(i=>bare[i])),picked=gaps.map(()=>null);
+ shell("Maak het verhaal compleet",`<p class="mut">${esc(it.task)}</p><div style="position:sticky;top:96px;background:var(--bg);padding:4px 0;z-index:2">${bank.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join("")}</div><div class="card text" id="story" style="line-height:2.2"></div>`);
+ x.correct=undefined;
+ const draw=()=>{
+  $("#story").innerHTML=parts.map((w,i)=>{const g=gaps.indexOf(i);if(g<0)return esc(w);const p=picked[g];
+   return `<button class="tile" data-g="${g}" style="min-width:74px;margin:0">${p===null?"&nbsp;":esc(bank[p])}</button>${w.match(/[.,?!]*$/)[0]}`}).join(" ");
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(answered||picked[g]===null)return;document.querySelector(`[data-i="${picked[g]}"]`).classList.remove("used");picked[g]=null;draw()});
+  ready(picked.every(p=>p!==null));
+ };
+ document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const g=picked.indexOf(null);if(answered||g<0)return;picked[g]=+b.dataset.i;b.classList.add("used");draw()});
+ getAnswer=()=>picked.every(p=>p!==null)&&picked.every((p,g)=>bank[p].toLowerCase()===bare[gaps[g]].toLowerCase());
+ draw();
 }
 function judgeTalk(x,text){
  const it=x.item,n=text.trim().split(/\s+/).length,used=it.need.filter(w=>text.toLowerCase().includes(w));
@@ -669,6 +690,7 @@ function renderTalk(x){
 function submit(){
  if(answered||$("#go").disabled)return;
  const x=current,it=x.item,a=getAnswer();
+ if(x.kind==="write")return grade(a,[]);
  if(x.correct!==undefined)return grade(a===x.correct,[]);
  const answers=x.kind==="dictate"?[it.en]:[it.en,...(it.alt||[])];
  if(it.type==="w"&&it.en.startsWith("to "))answers.push(it.en.slice(3));
@@ -691,7 +713,7 @@ function grade(ok,hints,note){
  const f=$("#foot");f.className="foot "+(ok?"ok":"no");
  f.innerHTML=`<div><div class="row"><div><b>${ok?"✅ "+(note&&!/spelling/.test(note)?note:"Goed zo!"):"❌ Nog niet helemaal"}</b><br>${ok?(note&&/spelling/.test(note)?note:""):(x.kind==="write"||x.kind==="talk"?"Voorbeeld: <b>":"Het goede antwoord: <b>")+esc(right)+"</b>"}</div><button class="btn" id="cont">Verder</button></div>${extra}</div>`;
  $("#cont").onclick=advance;$("#cont").focus();
- if(!ok&&(x.kind==="translate"||x.kind==="typeword")&&getAnswer().trim()){
+ if(!ok&&(x.kind==="translate"||x.kind==="typeword"||x.kind==="dictate")&&getAnswer().trim()){
   const b=document.createElement("button");b.className="tile";b.textContent="Mijn antwoord was ook goed";$("#foot>div").appendChild(b);
   b.onclick=()=>{S.items[it.k]=before.item;if(it.c)S.concepts[it.c]=before.concept;S.skills[x.skill]=before.skill;answered=false;grade(true,[],"Goedgekeurd")};
  }
@@ -762,7 +784,7 @@ function settings(){
  app.innerHTML=`<h1>Instellingen</h1><div class="card"><p>Stem<br><select id="voice"><option value="">Automatisch</option>${voices.map(v=>`<option ${v.name===S.voice?"selected":""} value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join("")}</select> <button class="tile" id="test">🔊 test</button></p>
  <p>Spreeksnelheid<br><select id="rate">${[[.8,"Rustig"],[.95,"Normaal"],[1.1,"Vlot"]].map(r=>`<option value="${r[0]}" ${S.rate==r[0]?"selected":""}>${r[1]}</option>`).join("")}</select></p>
  <p>Dagdoel<br><select id="goal">${[20,40,80].map(g=>`<option ${S.goal==g?"selected":""}>${g}</option>`).join("")}</select> XP</p></div>
- <p class="mut">Versie 4</p>
+ <p class="mut">Versie 5</p>
  <div class="card"><h2>Voortgang bewaren</h2><p class="mut">Je voortgang staat in deze browser. Maak af en toe een reservekopie.</p><button class="btn ghost" id="exp">Exporteer</button> <label class="btn ghost" style="display:inline-block">Importeer<input type="file" id="imp" accept=".json" hidden></label> <button class="btn ghost" id="reset">Wis alles</button></div>`;
  $("#voice").onchange=e=>{S.voice=e.target.value;save()};$("#rate").onchange=e=>{S.rate=+e.target.value;save()};$("#goal").onchange=e=>{S.goal=+e.target.value;save()};
  $("#test").onclick=()=>say("Hello, nice to meet you.");
