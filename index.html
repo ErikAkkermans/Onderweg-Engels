@@ -374,24 +374,44 @@ function renderSpeak(x){
  if(!SR)$("#heard").textContent="Automatisch nakijken lukt niet in deze browser. Klik op de microfoon om jezelf op te nemen.";
 }
 function listen(x){
- if(rec){rec.stop();return}
- const target=norm(x.item.en).split(" ");
- rec=new SR();rec.lang="en-GB";rec.interimResults=false;rec.maxAlternatives=4;
- let got=false;
- $("#heard").textContent="Ik luister…";
- rec.onresult=e=>{got=true;
-  let best={sc:-1};
-  for(const a of e.results[0]){const h=norm(a.transcript).split(" ");const left=h.slice();
-   const hits=target.map(w=>{const i=left.indexOf(w);if(i>=0){left.splice(i,1);return true}return false});
-   const sc=hits.filter(Boolean).length/target.length;if(sc>best.sc)best={sc,hits,text:a.transcript}}
-  const html=target.map((w,i)=>`<span class="${best.hits[i]?"w-ok":"w-no"}">${esc(w)}</span>`).join(" ");
-  $("#heard").innerHTML=`Ik hoorde: “${esc(best.text)}”<br>${html}`;
-  if(best.sc>=0.75)grade(true,[],"Goed verstaanbaar!");
-  else{$("#heard").innerHTML+=`<br>Luister nog eens en probeer de rood onderstreepte woorden opnieuw.`;x.tries=(x.tries||0)+1;if(x.tries>=3)grade(false,["Oefen de rode woorden rustig met de 🐢-knop."])}
+ if(rec){rec.halt();return}
+ window.speechSynthesis&&speechSynthesis.cancel();
+ const target=norm(x.item.en).split(" "), r=new SR(), mic=$("#mic");
+ let texts=[],err="",done=false,quiet,max,force;
+ const end=()=>{
+  if(done)return;done=true;clearTimeout(quiet);clearTimeout(max);clearTimeout(force);
+  if(rec===r)rec=null; try{r.abort()}catch(e){}
+  if(current!==x||answered)return;
+  mic.style.outline="";
+  if(texts.length)return judge(x,target,texts);
+  $("#heard").textContent="Ik heb niets opgevangen"+(err&&err!=="aborted"?" (melding: "+err+")":"")+". Probeer het nog eens of neem jezelf op.";
+  selfButton(x);
  };
- rec.onerror=e=>{got=true;$("#heard").textContent=e.error==="no-speech"?"Ik hoorde niets. Probeer het nog eens.":"Spraakherkenning werkt nu niet ("+e.error+"). Je kunt jezelf opnemen en vergelijken.";if(e.error!=="no-speech")selfButton(x)};
- rec.onend=()=>{rec=null;if(!got&&$("#heard"))$("#heard").textContent="Ik hoorde niets. Probeer het nog eens."};
- try{rec.start()}catch(e){rec=null;selfButton(x)}
+ r.halt=()=>{try{r.stop()}catch(e){} clearTimeout(force);force=setTimeout(end,1500)};
+ r.lang="en-GB";r.interimResults=true;r.continuous=false;r.maxAlternatives=4;
+ r.onresult=e=>{
+  const res=Array.from(e.results),t=[];
+  for(let k=0;k<4;k++){if(k&&!res.some(a=>a[k]))break;t.push(res.map(a=>(a[k]||a[0]).transcript).join(" ").trim())}
+  if(!t[0])return;texts=t;
+  $("#heard").textContent="Ik hoor: "+t[0];
+  clearTimeout(quiet);quiet=setTimeout(r.halt,1800);
+ };
+ r.onerror=e=>{err=e.error};
+ r.onend=end;
+ rec=r;$("#heard").textContent="Ik luister… tik nog eens op de microfoon als je klaar bent.";
+ mic.style.outline="5px solid var(--sun)";
+ try{r.start();max=setTimeout(r.halt,9000)}catch(e){err=e.name;end()}
+}
+function judge(x,target,texts){
+ let best={sc:-1};
+ for(const text of texts){const left=norm(text).split(" ");
+  const hits=target.map(w=>{const i=left.indexOf(w);if(i>=0){left.splice(i,1);return true}return false});
+  const sc=hits.filter(Boolean).length/target.length;if(sc>best.sc)best={sc,hits,text}}
+ const html=target.map((w,i)=>`<span class="${best.hits[i]?"w-ok":"w-no"}">${esc(w)}</span>`).join(" ");
+ $("#heard").innerHTML=`Ik hoorde: “${esc(best.text)}”<br>${html}`;
+ if(best.sc>=0.75)return grade(true,[],"Goed verstaanbaar!");
+ $("#heard").innerHTML+=`<br>Luister nog eens en probeer de rood onderstreepte woorden opnieuw.`;
+ x.tries=(x.tries||0)+1;if(x.tries>=3)grade(false,["Oefen de rode woorden rustig met de 🐢-knop."]);
 }
 function selfButton(x){$("#alt").innerHTML=`<button class="btn ghost" id="self">Neem jezelf op</button>`;$("#self").onclick=()=>selfCheck(x)}
 async function selfCheck(x){
@@ -510,6 +530,7 @@ function settings(){
  app.innerHTML=`<h1>Instellingen</h1><div class="card"><p>Stem<br><select id="voice"><option value="">Automatisch</option>${voices.map(v=>`<option ${v.name===S.voice?"selected":""} value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join("")}</select> <button class="tile" id="test">🔊 test</button></p>
  <p>Spreeksnelheid<br><select id="rate">${[[.8,"Rustig"],[.95,"Normaal"],[1.1,"Vlot"]].map(r=>`<option value="${r[0]}" ${S.rate==r[0]?"selected":""}>${r[1]}</option>`).join("")}</select></p>
  <p>Dagdoel<br><select id="goal">${[20,40,80].map(g=>`<option ${S.goal==g?"selected":""}>${g}</option>`).join("")}</select> XP</p></div>
+ <p class="mut">Versie 2</p>
  <div class="card"><h2>Voortgang bewaren</h2><p class="mut">Je voortgang staat in deze browser. Maak af en toe een reservekopie.</p><button class="btn ghost" id="exp">Exporteer</button> <label class="btn ghost" style="display:inline-block">Importeer<input type="file" id="imp" accept=".json" hidden></label> <button class="btn ghost" id="reset">Wis alles</button></div>`;
  $("#voice").onchange=e=>{S.voice=e.target.value;save()};$("#rate").onchange=e=>{S.rate=+e.target.value;save()};$("#goal").onchange=e=>{S.goal=+e.target.value;save()};
  $("#test").onclick=()=>say("Hello, nice to meet you.");
