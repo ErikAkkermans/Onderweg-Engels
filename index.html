@@ -141,6 +141,161 @@ const LESSONS = [
     {t:"On Saturday I took the train to the coast. I walked along the beach and had lunch in a little restaurant. It rained in the afternoon, so I went home early.",q:[["How did the writer travel?",["By car","By train","By bike"],1],["Why did the writer go home early?",["It rained","The restaurant closed","The train was late"],0]]}]}
 ];
 
+/* Blok 2: moeilijkere woorden, spreek- en schrijfopdrachten, tien nieuwe lessen.
+   Alleen achteraan toevoegen: de voortgang is gekoppeld aan de volgorde. */
+const W=s=>s.split(";").map(p=>p.trim().split("|"));
+function add(id,o){const l=LESSONS.find(l=>l.id===id);l.w.push(...W(o.w));l.s.push(...o.s);l.o=o.o;l.t=o.t}
+function les(id,icon,title,sub,o){LESSONS.push({id,icon,title,sub,concepts:[],w:W(o.w),s:o.s,g:o.g,r:o.r,o:o.o,t:o.t})}
+// o: [opdracht, verplichte woorden, minimaal aantal zinnen, voorbeeld]
+// t: [vraag, vertaling, nuttige woorden, minimaal aantal woorden, voorbeeld]
+
+add("day",{w:"to oversleep|je verslapen; to commute|forenzen; chores|huishoudelijke klusjes; to get dressed|je aankleden; exhausted|uitgeput; to unwind|tot rust komen; schedule|rooster; to postpone|uitstellen",
+ s:[["Als ik me verslaap, sla ik meestal het ontbijt over.","When I oversleep, I usually skip breakfast.","present",[]],
+    ["Ze heeft niet veel tijd om tot rust te komen.","She doesn't have much time to unwind.","dodoes",["She doesn't have a lot of time to unwind"]],
+    ["Hoe lang duurt jouw reis naar het werk?","How long does your commute take?","dodoes",["How long is your commute"]],
+    ["Hij doet de huishoudelijke klusjes altijd op zaterdagochtend.","He always does the chores on Saturday morning.","third",["He always does the household chores on Saturday morning"]]],
+ o:[["Beschrijf een gewone werkdag van jezelf, van opstaan tot slapen.",["usually","breakfast","evening"],5,"I usually get up at seven. I take a shower and have breakfast. Then I start working at nine. In the afternoon I often take a short walk. In the evening I cook dinner and unwind."]],
+ t:[["What does your typical weekend look like?","Hoe ziet jouw weekend er meestal uit?",["usually","often","sometimes"],25,"I usually sleep a bit longer on Saturday. Then I do some chores and go shopping. On Sunday I often visit friends, and sometimes I just relax at home."]]});
+add("shop",{w:"receipt|bonnetje; refund|terugbetaling; to exchange|ruilen; discount|korting; change|wisselgeld; fitting room|paskamer; to afford|je kunnen veroorloven; bargain|koopje",
+ s:[["Ik wil graag deze trui ruilen, want hij is te klein.","I would like to exchange this sweater because it is too small.","would",["I would like to exchange this jumper because it is too small","I would like to exchange this sweater as it is too small"]],
+    ["Kan ik mijn geld terugkrijgen als ik het bonnetje heb?","Can I get a refund if I have the receipt?","would",["Could I get a refund if I have the receipt","Can I have a refund if I have the receipt"]],
+    ["Geeft u korting als ik er twee koop?","Do you give a discount if I buy two?","quant",["Do you offer a discount if I buy two"]],
+    ["Ik kan het me niet veroorloven, het is veel te duur.","I can't afford it, it is much too expensive.","quant",["I can't afford it, it is far too expensive","I can't afford it because it is much too expensive"]]],
+ o:[["Je kocht online iets dat kapot aankwam. Schrijf een korte klacht aan de winkel en zeg wat je wilt.",["received","broken","refund"],4,"Dear Sir or Madam, I received my order yesterday. Unfortunately, the lamp was broken. I would like a refund, please. I have attached a photo and the receipt."]],
+ t:[["You want to return a pair of shoes. What do you say to the shop assistant?","Je wilt schoenen terugbrengen. Wat zeg je?",["would like","receipt","because"],20,"Good morning. I would like to return these shoes, because they are too small. I have the receipt here. Could I get a refund or exchange them?"]]});
+add("way",{w:"crossroads|kruispunt; roundabout|rotonde; pavement|stoep; detour|omleiding; landmark|herkenningspunt; to overtake|inhalen; suburb|buitenwijk; to get lost|verdwalen",
+ s:[["Sorry, ik ben verdwaald. Kunt u me de weg naar het centrum wijzen?","Sorry, I am lost. Can you tell me the way to the city centre?","prep",["Sorry, I am lost. Could you tell me the way to the city centre","Sorry, I got lost. Can you tell me the way to the city centre"]],
+    ["Neem bij de rotonde de derde afslag.","Take the third exit at the roundabout.","prep",["At the roundabout, take the third exit"]],
+    ["Er is een omleiding omdat ze aan de weg werken.","There is a detour because they are working on the road.","there",["There is a diversion because they are working on the road"]],
+    ["Je kunt het niet missen, het is recht tegenover de kerk.","You can't miss it, it is right opposite the church.","prep",["You can't miss it, it is directly opposite the church"]]],
+ o:[["Een vriend komt op bezoek. Schrijf een routebeschrijving van het station naar jouw huis.",["left","right","opposite"],4,"When you leave the station, turn left. Walk straight on until you reach the roundabout. There, turn right into my street. My house is opposite a small bakery."]],
+ t:[["A tourist asks you how to get from the station to the city centre. Explain it.","Leg een toerist de weg uit.",["straight","turn","then"],20,"Go out of the station and walk straight on. Then turn right at the traffic lights. After the bridge you will see the main square on your left."]]});
+add("travel",{w:"departure|vertrek; connection|aansluiting; to board|instappen; customs|douane; hand luggage|handbagage; to cancel|annuleren; destination|bestemming; itinerary|reisschema",
+ s:[["We hebben onze aansluiting gemist omdat de eerste vlucht vertraagd was.","We missed our connection because the first flight was delayed.","past",[]],
+    ["Vergeet niet dat je om half negen moet instappen.","Don't forget that you have to board at half past eight.","prep",["Don't forget that you have to board at eight thirty","Don't forget you have to board at half past eight"]],
+    ["Als de vlucht wordt geannuleerd, nemen we de trein.","If the flight is cancelled, we will take the train.","cont",["If the flight gets cancelled, we will take the train"]],
+    ["Hoeveel stuks handbagage mag ik meenemen?","How many pieces of hand luggage can I take?","quant",["How many pieces of hand luggage may I take","How many pieces of hand luggage can I bring"]]],
+ o:[["Schrijf een bericht aan je hotel: je vlucht is vertraagd en je komt pas laat aan.",["delayed","arrive","late"],4,"Hello, my name is Erik and I have a booking for tonight. My flight is delayed. I am going to arrive very late, probably after midnight. Could you please keep my room for me?"]],
+ t:[["Tell me about a trip you are going to make.","Vertel over een reis die je gaat maken.",["going to","because","visit"],25,"Next summer I am going to travel to Greece. I am going to stay near the sea, because I love swimming. I also want to visit some small villages in the mountains."]]});
+add("hotel",{w:"accommodation|accommodatie; vacancy|vrije kamer; to check out|uitchecken; complaint|klacht; to complain|klagen; disappointed|teleurgesteld; spacious|ruim; to recommend|aanraden",
+ s:[["We waren teleurgesteld omdat de kamer niet zo ruim was als op de foto's.","We were disappointed because the room was not as spacious as in the photos.","did",["We were disappointed because the room was not as spacious as in the pictures"]],
+    ["Ik heb bij de receptie geklaagd, maar er gebeurde niets.","I complained at the reception, but nothing happened.","past",["I complained at reception, but nothing happened","I complained at the front desk, but nothing happened"]],
+    ["Kunt u een goed restaurant in de buurt aanraden?","Can you recommend a good restaurant nearby?","would",["Could you recommend a good restaurant nearby","Can you recommend a good restaurant near here"]],
+    ["Heb je al uitgecheckt voordat je naar het strand ging?","Did you check out before you went to the beach?","did",["Did you check out before going to the beach"]]],
+ o:[["Schrijf een recensie over een hotel waar je verbleef: wat was goed en wat niet?",["stayed","but","recommend"],5,"Last year we stayed in a small hotel in Italy. The location was perfect and the staff were friendly. The room was clean, but it was not very spacious. The breakfast was excellent. I would recommend it to other travellers."]],
+ t:[["What did you do last weekend?","Wat heb je afgelopen weekend gedaan?",["went","was","then"],25,"Last Saturday I went to the market and bought some vegetables. Then I met a friend and we had lunch together. On Sunday it was rainy, so I stayed at home and read."]]});
+
+les("family","👪","Familie en vrienden","Mensen beschrijven",{
+ w:"relative|familielid; sibling|broer of zus; nephew|neef (oomzegger); niece|nicht (oomzegger); in-laws|schoonfamilie; to get along|met elkaar opschieten; reliable|betrouwbaar; stubborn|koppig; generous|vrijgevig; to raise|opvoeden; to look after|zorgen voor; acquaintance|kennis (persoon)",
+ s:[["Ik kan goed opschieten met mijn schoonfamilie.","I get along well with my in-laws.","present",["I get on well with my in-laws"]],
+    ["Mijn zus is koppig, maar ze is ook heel betrouwbaar.","My sister is stubborn, but she is also very reliable.","third",[]],
+    ["Wie zorgt er voor de kinderen als jullie weg zijn?","Who looks after the children when you are away?","third",["Who takes care of the children when you are away"]],
+    ["Ik ben opgegroeid in een klein dorp bij de grens.","I grew up in a small village near the border.","past",["I was raised in a small village near the border"]],
+    ["We zien onze familieleden niet zo vaak als we zouden willen.","We don't see our relatives as often as we would like.","dodoes",["We don't see our relatives as often as we would like to"]]],
+ g:[["My brother ___ with his neighbours very well.",["get along","gets along","is get along"],"gets along","Bij he/she/it krijgt het eerste werkwoord een s.","third"],["___ your parents still live in Breda?",["Do","Does","Are"],"Do","‘your parents’ is meervoud: Do.","dodoes"],["She ___ up by her grandparents.",["was brought","did bring","brought"],"was brought","‘opgevoed worden’: was brought up.","did"],["How ___ siblings do you have?",["many","much","some"],"many","Broers en zussen kun je tellen.","quant"]],
+ r:[{t:"My uncle Peter is the most generous person I know. He never forgets a birthday, and when my parents were ill, he looked after us for almost a month. He can be stubborn: once he has made a decision, nobody can change his mind.",q:[["What did Peter do when the parents were ill?",["He sent money","He took care of the children","He moved away"],1],["What is his weak point?",["He is stubborn","He forgets things","He is unreliable"],0]]}],
+ o:[["Beschrijf iemand die belangrijk voor je is: uiterlijk, karakter en waarom.",["because","very","always"],5,"My best friend is called Mark. He is tall and has short grey hair. He is very reliable and always listens carefully. We get along well because we share the same sense of humour. I have known him for twenty years."]],
+ t:[["Tell me about your family.","Vertel over je familie.",["have","live","we"],30,"I have one brother and one sister. My brother lives in Utrecht and works in a hospital. We don't see each other every week, but we get along very well and we often talk on the phone."]]});
+les("home","🏠","Huis en buurt","Wonen en problemen in huis",{
+ w:"landlord|verhuurder; tenant|huurder; neighbourhood|buurt; heating|verwarming; leak|lekkage; ceiling|plafond; stairs|trap; attic|zolder; to renovate|verbouwen; to repair|repareren; furniture|meubels; cosy|gezellig",
+ s:[["Er zit een lekkage in het plafond van de badkamer.","There is a leak in the bathroom ceiling.","there",["There is a leak in the ceiling of the bathroom"]],
+    ["De verwarming doet het al sinds maandag niet.","The heating hasn't worked since Monday.","prep",["The heating has not been working since Monday"]],
+    ["Kunt u zo snel mogelijk iemand sturen om het te repareren?","Can you send someone to repair it as soon as possible?","would",["Could you send someone to repair it as soon as possible","Can you send somebody to fix it as soon as possible"]],
+    ["We zijn van plan de zolder volgend jaar te verbouwen.","We are going to renovate the attic next year.","goingto",["We are planning to renovate the attic next year"]],
+    ["Er zijn niet veel winkels in onze buurt.","There are not many shops in our neighbourhood.","there",["There aren't many shops in our neighbourhood"]]],
+ g:[["There ___ some old furniture in the attic.",["is","are","have"],"is","‘furniture’ is niet telbaar: there is.","there"],["How ___ rent do you pay?",["much","many","some"],"much","‘rent’ kun je niet tellen.","quant"],["We ___ painting the kitchen at the moment.",["are","do","have"],"are","Nu bezig: are + -ing.","cont"],["The landlord is going to ___ the window.",["replace","replacing","replaced"],"replace","Na going to het hele werkwoord.","goingto"]],
+ r:[{t:"Dear tenants, next Tuesday the water will be turned off between nine and twelve o'clock because we are replacing old pipes in the cellar. Please fill a bottle or two in advance. We apologise for any inconvenience.",q:[["Why will there be no water?",["Pipes are being replaced","There is a leak upstairs","The bill was not paid"],0],["What should tenants do?",["Leave the building","Store some water beforehand","Call the landlord"],1]]}],
+ o:[["Schrijf een e-mail aan je verhuurder over een probleem in huis.",["since","could","repair"],4,"Dear Mr Jones, the heating in my flat has not worked since Monday. It is very cold, especially at night. Could you send someone to repair it this week? I am at home every afternoon."]],
+ t:[["Describe the place where you live.","Beschrijf waar je woont.",["there is","there are","near"],30,"I live in a quiet neighbourhood near the city centre. There is a small park at the end of the street and there are a few nice cafés. My house is not very big, but it is cosy."]]});
+les("weather","🌦️","Weer en seizoenen","Verwachtingen en plannen",{
+ w:"forecast|weersverwachting; drizzle|motregen; shower|regenbui; gale|storm (harde wind); humid|vochtig (benauwd); mild|zacht (weer); freezing|ijskoud; to clear up|opklaren; to pour|gieten; puddle|plas; breeze|briesje; drought|droogte",
+ s:[["Volgens de verwachting klaart het vanmiddag op.","According to the forecast, it will clear up this afternoon.","prep",["The forecast says it will clear up this afternoon"]],
+    ["Het giet, dus ik ga niet op de fiets.","It is pouring, so I am not going by bike.","cont",["It is pouring, so I won't go by bike"]],
+    ["Vorige zomer hadden we weken lang geen druppel regen.","Last summer we didn't have a drop of rain for weeks.","did",["We didn't have a drop of rain for weeks last summer"]],
+    ["Neem een jas mee, want het wordt ijskoud vanavond.","Take a coat, because it is going to be freezing tonight.","goingto",["Bring a coat, because it is going to be freezing tonight"]],
+    ["In de herfst is het hier meestal zacht maar nat.","In autumn it is usually mild but wet here.","present",["It is usually mild but wet here in autumn"]]],
+ g:[["Look at those clouds. It ___ rain.",["is going to","goes to","going to"],"is going to","Voorspelling met bewijs: is going to.","goingto"],["There ___ a lot of fog this morning.",["was","were","did"],"was","‘fog’ is niet telbaar: was.","did"],["It often ___ in April.",["rain","rains","raining"],"rains","Bij it: werkwoord + s.","third"],["We haven't had ___ snow this year.",["much","many","a"],"much","‘snow’ is niet telbaar.","quant"]],
+ r:[{t:"Tomorrow starts grey with some drizzle in the west. Around noon it will clear up, and temperatures will rise to a mild fifteen degrees. In the evening, however, a strong wind is expected, with gales along the coast.",q:[["When will it clear up?",["In the early morning","Around noon","At night"],1],["What is expected on the coast?",["Heavy snow","Dense fog","Very strong winds"],2]]}],
+ o:[["Vergelijk het weer in Nederland met dat in een land dat je kent.",["but","usually","than"],5,"In the Netherlands the weather changes quickly. It is usually mild, but it often rains. In Greece the summers are much hotter than here. There is hardly any rain for months. I like the Greek weather, but sometimes it is too warm."]],
+ t:[["What is the weather like today, and what are you going to do?","Hoe is het weer en wat ga je doen?",["going to","because","today"],20,"Today it is cloudy and quite cold, and there is a bit of drizzle. I am going to stay indoors this afternoon, because I don't want to get wet."]]});
+les("doctor","🩺","Bij de dokter","Klachten beschrijven",{
+ w:"appointment|afspraak; symptom|klacht (verschijnsel); prescription|recept (dokter); sore throat|keelpijn; dizzy|duizelig; to cough|hoesten; fever|koorts; swollen|gezwollen; to sprain|verstuiken; painkiller|pijnstiller; surgery hours|spreekuur; to recover|herstellen",
+ s:[["Ik heb al drie dagen keelpijn en koorts.","I have had a sore throat and a fever for three days.","prep",["I have had a fever and a sore throat for three days"]],
+    ["Ik word duizelig als ik te snel opsta.","I get dizzy when I stand up too quickly.","present",["I feel dizzy when I stand up too quickly","I get dizzy when I get up too fast"]],
+    ["Mijn enkel is gezwollen, ik denk dat ik hem verstuikt heb.","My ankle is swollen, I think I have sprained it.","present",["My ankle is swollen, I think I sprained it"]],
+    ["Moet ik deze pillen voor of na het eten innemen?","Should I take these pills before or after meals?","prep",["Do I have to take these pills before or after meals","Should I take these tablets before or after eating"]],
+    ["Hoe lang duurt het voordat ik hersteld ben?","How long will it take before I recover?","dodoes",["How long will it take for me to recover"]]],
+ g:[["___ it hurt when I press here?",["Does","Do","Is"],"Does","Bij it: Does.","dodoes"],["I ___ feel well yesterday.",["didn't","wasn't","don't"],"didn't","Ontkenning verleden tijd: didn't + werkwoord.","did"],["I'd like to ___ an appointment.",["make","making","made"],"make","Na would like to het hele werkwoord.","would"],["He ___ a terrible cough since Friday.",["has had","have","is having"],"has had","‘since’: has had.","third"]],
+ r:[{t:"Take one tablet three times a day with food. Do not drink alcohol while you are taking this medicine. Finish the whole course, even if you feel better. If you develop a rash or have difficulty breathing, contact a doctor immediately.",q:[["When should you stop taking the tablets?",["When you feel better","When the course is finished","After one day"],1],["What means you should contact a doctor at once?",["Trouble breathing","Feeling hungry","Feeling tired"],0]]}],
+ o:[["Schrijf aan de huisartsenpraktijk: beschrijf je klachten en vraag om een afspraak.",["since","appointment","could"],4,"Dear doctor, I have had a bad cough since last week. I also feel very tired and sometimes dizzy. Could I make an appointment, please? I am available on Tuesday or Thursday morning."]],
+ t:[["The doctor asks: what seems to be the problem?","Wat zijn de klachten?",["since","hurts","feel"],25,"I haven't felt well since Monday. I have a headache and a sore throat, and my back hurts. I also feel very tired, so I couldn't go to work yesterday."]]});
+les("plans","📅","Afspraken en telefoneren","Plannen en verzetten",{
+ w:"to arrange|regelen; to reschedule|verzetten; available|beschikbaar; to confirm|bevestigen; unfortunately|helaas; convenient|gelegen (schikt); to look forward to|uitkijken naar; to run late|uitlopen; to call back|terugbellen; to hang up|ophangen; agenda|agenda (vergadering); deadline|uiterste datum",
+ s:[["Helaas kan ik donderdag niet. Kunnen we de afspraak verzetten?","Unfortunately I can't make it on Thursday. Can we reschedule the appointment?","would",["Unfortunately I can't do Thursday. Can we reschedule the appointment","Unfortunately I can't make it on Thursday. Could we reschedule the appointment"]],
+    ["Welke dag zou u het beste uitkomen?","Which day would be most convenient for you?","would",["What day would suit you best","Which day would suit you best"]],
+    ["Ik loop wat uit, ik ben er over een kwartier.","I am running late, I will be there in fifteen minutes.","cont",["I am running late, I will be there in a quarter of an hour"]],
+    ["Ik kijk ernaar uit je volgende week te zien.","I am looking forward to seeing you next week.","cont",["I look forward to seeing you next week"]],
+    ["Kunt u per mail bevestigen dat het doorgaat?","Can you confirm by email that it is going ahead?","would",["Could you confirm by email that it is going ahead"]]],
+ g:[["I am looking forward to ___ from you.",["hearing","hear","heard"],"hearing","Na look forward to komt -ing.","cont"],["We ___ meeting the client on Friday.",["are","do","will"],"are","Vaste afspraak: are + -ing.","cont"],["The office is closed ___ August.",["in","on","at"],"in","Bij een maand: in.","prep"],["___ you available on the third of May?",["Are","Do","Have"],"Are","‘available’ is geen werkwoord: Are.","dodoes"]],
+ r:[{t:"Hi Sam, something has come up and I'm afraid I can't make our meeting at two. Would half past four work for you instead? If not, I'm free all Friday morning. Sorry for the short notice. Kim",q:[["What does Kim suggest first?",["Meeting on Friday","Meeting at 4.30","Cancelling"],1],["When else is Kim free?",["Friday morning","Friday afternoon","Monday"],0]]}],
+ o:[["Verzet een afspraak per e-mail: verontschuldig je, leg uit waarom en stel iets anders voor.",["unfortunately","because","would"],4,"Dear Ms Brown, unfortunately I can't come on Wednesday, because I have to take my car to the garage. Would Friday at ten be convenient for you? I am sorry for any trouble. I look forward to hearing from you."]],
+ t:[["Leave a voicemail to cancel an appointment and suggest a new time.","Spreek een voicemail in.",["this is","sorry","could"],30,"Hello, this is Erik speaking. I'm sorry, but I can't make our appointment tomorrow afternoon. Could we meet on Monday morning instead? Please call me back when you have time. Thank you, goodbye."]]});
+les("restaurant","🍽️","In het restaurant","Reserveren en bestellen",{
+ w:"starter|voorgerecht; main course|hoofdgerecht; side dish|bijgerecht; cutlery|bestek; napkin|servet; tender|mals; bland|flauw; undercooked|niet gaar; tap water|kraanwater; to split|delen (rekening); tip|fooi; ingredient|ingrediënt",
+ s:[["We hebben gereserveerd voor vier personen om half acht.","We have booked a table for four at half past seven.","prep",["We have a reservation for four at half past seven","We booked a table for four at seven thirty"]],
+    ["Wat zou u aanraden als hoofdgerecht?","What would you recommend as a main course?","would",["What would you recommend for the main course"]],
+    ["Deze soep is koud en nogal flauw.","This soup is cold and rather bland.","quant",["This soup is cold and a bit bland"]],
+    ["Zitten er noten in dit gerecht?","Are there any nuts in this dish?","there",[]],
+    ["Kunnen we de rekening delen?","Can we split the bill?","would",["Could we split the bill"]]],
+ g:[["Could we have ___ more bread, please?",["some","any","many"],"some","Een verzoek of aanbod krijgt some.","quant"],["I ___ the fish, but it was not fresh.",["ordered","order","have order"],"ordered","Verleden tijd: -ed.","past"],["Would you like ___ something to drink?",["—","to","for"],"—","Would you like + ding, zonder to.","would"],["The service ___ very slow last night.",["was","were","did"],"was","‘the service’ is enkelvoud.","did"]],
+ r:[{t:"We had dinner at The Old Mill on Friday. The starters were delicious and the lamb was wonderfully tender. Unfortunately, we had to wait almost an hour for our main course. The waiter apologised and took the desserts off the bill.",q:[["What was the problem?",["The meat was tough","The main course was late","The starters were bland"],1],["How did the restaurant make up for it?",["Free desserts","Free drinks","A discount voucher"],0]]}],
+ o:[["Schrijf een mail om een tafel te reserveren; noem datum, tijd, aantal en een dieetwens.",["book","table","could"],4,"Dear Sir or Madam, I would like to book a table for six on Saturday at seven o'clock. One of us doesn't eat meat. Could you tell me whether you have vegetarian dishes? Thank you in advance."]],
+ t:[["Your meal is not what you ordered. Explain it politely to the waiter.","Leg beleefd uit dat je iets anders kreeg.",["excuse me","ordered","could"],25,"Excuse me, I'm afraid there has been a mistake. I ordered the grilled fish, but this is chicken. Could you please check with the kitchen? I don't mind waiting a few minutes."]]});
+les("transport","🚆","Openbaar vervoer","Kaartjes en storingen",{
+ w:"fare|ritprijs; single|enkele reis; to change trains|overstappen; rush hour|spits; strike|staking; to get off|uitstappen; to get on|opstappen; inspector|conducteur (controle); fine|boete; timetable|dienstregeling; engineering works|werkzaamheden; to give a lift|een lift geven",
+ s:[["Moet ik ergens overstappen om in Oxford te komen?","Do I have to change trains to get to Oxford?","dodoes",["Do I need to change to get to Oxford","Do I need to change trains to get to Oxford"]],
+    ["Vanwege een staking rijden er vandaag geen bussen.","Because of a strike, there are no buses today.","there",["There are no buses today because of a strike"]],
+    ["Je moet bij de volgende halte uitstappen.","You have to get off at the next stop.","prep",["You must get off at the next stop","You need to get off at the next stop"]],
+    ["Ik kreeg een boete omdat ik vergeten was in te checken.","I got a fine because I had forgotten to check in.","past",["I got a fine because I forgot to check in","I was fined because I forgot to check in"]],
+    ["Is het goedkoper om buiten de spits te reizen?","Is it cheaper to travel outside rush hour?","prep",["Is it cheaper to travel off-peak"]]],
+ g:[["The next train to York ___ at 6.40.",["leaves","leave","is leave"],"leaves","Dienstregeling: present simple, met s.","third"],["We ___ for the bus for half an hour now.",["have been waiting","wait","are wait"],"have been waiting","‘al een half uur’: have been + -ing.","cont"],["How ___ is a return to Bath?",["much","many","far"],"much","Prijs: How much.","quant"],["She ___ the last train, so she took a taxi.",["missed","misses","was miss"],"missed","Voorbij: missed.","past"]],
+ r:[{t:"Due to engineering works, there will be no trains between Leeds and York this weekend. Replacement buses will depart from outside the station every twenty minutes. Passengers should allow an extra half hour for their journey.",q:[["What replaces the trains?",["Buses","Trams","Taxis"],0],["How much extra time is advised?",["20 minutes","30 minutes","An hour"],1]]}],
+ o:[["Vertel over een reis met openbaar vervoer die misging.",["because","had to","finally"],5,"Last month I travelled to Amsterdam by train. Halfway, the train stopped because of a broken signal. We had to wait for an hour. After that we had to take a crowded bus. I finally arrived two hours late."]],
+ t:[["Buy a train ticket: ask about price, time and changes.","Koop een treinkaartje.",["how much","what time","change"],25,"Hello, I'd like a return ticket to Brighton, please. How much is it? What time does the next train leave, and do I have to change? Which platform does it go from?"]]});
+les("problems","🧳","Problemen op reis","Verlies, schade en hulp",{
+ w:"to steal|stelen; wallet|portemonnee; suitcase|koffer; insurance|verzekering; claim|schadeclaim; embassy|ambassade; breakdown|pech (auto); tow truck|takelwagen; to damage|beschadigen; witness|getuige; to report|aangifte doen (melden); emergency|noodgeval",
+ s:[["Mijn portemonnee is gestolen terwijl ik op een terras zat.","My wallet was stolen while I was sitting outside a café.","did",["My wallet was stolen while I was sitting on a terrace"]],
+    ["Ik wil graag aangifte doen van een verloren koffer.","I would like to report a lost suitcase.","would",[]],
+    ["We hebben pech op de snelweg, vlak na afrit twaalf.","We have broken down on the motorway, just after exit twelve.","prep",["Our car has broken down on the motorway, just after exit twelve"]],
+    ["Dekt de verzekering de schade aan de huurauto?","Does the insurance cover the damage to the rental car?","dodoes",["Does the insurance cover the damage to the hire car"]],
+    ["Heeft iemand gezien wat er gebeurde?","Did anyone see what happened?","did",["Did anybody see what happened","Has anyone seen what happened"]]],
+ g:[["When ___ you last see your bag?",["did","do","were"],"did","Vraag in verleden tijd: did + werkwoord.","did"],["Someone ___ my phone on the metro.",["stole","stealed","steal"],"stole","steal is onregelmatig: stole.","past"],["There wasn't ___ damage to the car.",["much","many","some"],"much","‘damage’ is niet telbaar.","quant"],["The mechanic is ___ his way.",["on","in","at"],"on","‘onderweg’ = on his way.","prep"]],
+ r:[{t:"If your luggage does not arrive, report it at the airline desk before you leave the airport. Keep your boarding pass and baggage label. You may buy essential items and claim the costs later, provided you keep all the receipts.",q:[["Where and when should you report it?",["At the desk, before leaving the airport","Online, a week later","At the police station"],0],["What do you need to claim costs?",["A photo","The receipts","A witness"],1]]}],
+ o:[["Je tas is gestolen. Schrijf een verklaring: waar, wanneer, wat zat erin.",["was","stolen","while"],5,"Yesterday afternoon my bag was stolen at the central station. I was buying a ticket while my bag was on the floor next to me. It was a black leather bag. There was a wallet, a camera and my keys in it. I did not see the thief."]],
+ t:[["Call roadside assistance: your car has broken down.","Bel de pechhulp.",["broken down","near","could"],30,"Hello, my car has broken down on the motorway, near exit twelve. The engine suddenly stopped and it won't start again. There are two of us and we are waiting behind the barrier. Could you send someone, please?"]]});
+les("holiday","🏝️","Over vakantie vertellen","Ervaringen en meningen",{
+ w:"scenery|landschap; breathtaking|adembenemend; crowded|druk (vol mensen); to explore|verkennen; sightseeing|bezienswaardigheden bekijken; souvenir|aandenken; harbour|haven; remote|afgelegen; hike|wandeltocht; to sunbathe|zonnebaden; memorable|onvergetelijk; to set off|op pad gaan",
+ s:[["Het landschap was adembenemend, vooral bij zonsondergang.","The scenery was breathtaking, especially at sunset.","did",[]],
+    ["We gingen vroeg op pad om de drukte te vermijden.","We set off early to avoid the crowds.","past",["We left early to avoid the crowds"]],
+    ["Ben je ooit op een afgelegen eiland geweest?","Have you ever been to a remote island?","past",[]],
+    ["We hadden liever een week langer willen blijven.","We would have liked to stay a week longer.","would",["We would have preferred to stay a week longer"]],
+    ["Het strand was veel rustiger dan we verwacht hadden.","The beach was much quieter than we had expected.","did",["The beach was much quieter than we expected"]]],
+ g:[["It was the most beautiful place I have ever ___.",["seen","saw","see"],"seen","Na have komt het voltooid deelwoord: seen.","past"],["We ___ the old town for hours.",["explored","explore were","exploring"],"explored","Voorbij: -ed.","past"],["The harbour is ___ than I remembered.",["busier","more busy","busiest"],"busier","Kort woord op -y: busier.","there"],["Next year we are ___ to go hiking.",["going","go","gone"],"going","Plan: going to.","goingto"]],
+ r:[{t:"Our week on the Greek mainland was unforgettable. We stayed in a fishing village where hardly any tourists came. In the mornings we hiked through olive groves, and in the afternoons we swam. The only disappointment was the long drive from the airport.",q:[["What was special about the village?",["It had few tourists","It was very lively","It was near the airport"],0],["What did they not enjoy?",["The hiking","The journey from the airport","The food"],1]]}],
+ o:[["Schrijf over je meest onvergetelijke vakantie en waarom die zo bijzonder was.",["was","because","ever"],6,"The most memorable holiday I have ever had was in Norway. We drove along the coast for two weeks. The scenery was breathtaking. One evening we saw whales from the shore. It was special because everything was so quiet. I would love to go back one day."]],
+ t:[["What was your best holiday and why?","Wat was je mooiste vakantie?",["was","we","because"],40,"My best holiday was a few years ago in Italy. We rented a small house in the hills. Every morning we had breakfast outside and then we explored the villages. I loved it because we had plenty of time and nobody was in a hurry."]]});
+les("smalltalk","💬","Een praatje maken","Gesprekken op gang houden",{
+ w:"by the way|trouwens; actually|eigenlijk (in feite); hardly|nauwelijks; eventually|uiteindelijk; to catch up|bijpraten; to keep in touch|contact houden; hobby horse|stokpaardje; to mention|noemen; awkward|ongemakkelijk; pleasant|aangenaam; to bump into|toevallig tegenkomen; to interrupt|onderbreken",
+ s:[["Trouwens, heb ik je verteld dat ik gisteren je broer tegenkwam?","By the way, did I tell you that I bumped into your brother yesterday?","did",["By the way, did I tell you I bumped into your brother yesterday","By the way, did I tell you that I ran into your brother yesterday"]],
+    ["We hebben elkaar in tijden niet gesproken, laten we snel bijpraten.","We haven't spoken for ages, let's catch up soon.","present",["We haven't talked for ages, let's catch up soon"]],
+    ["Waar houd jij je mee bezig in je vrije tijd?","What do you do in your free time?","dodoes",["What do you do in your spare time","What do you get up to in your free time"]],
+    ["Sorry dat ik je onderbreek, maar ik moet nu echt gaan.","Sorry to interrupt, but I really have to go now.","present",["Sorry to interrupt you, but I really have to go now"]],
+    ["Het was leuk je te ontmoeten. Laten we contact houden.","It was nice to meet you. Let's keep in touch.","did",["It was nice meeting you. Let's keep in touch"]]],
+ g:[["I've known her ___ 2015.",["since","for","from"],"since","Beginpunt: since.","prep"],["I've lived here ___ ten years.",["for","since","during"],"for","Tijdsduur: for.","prep"],["What ___ you up to these days?",["are","do","have"],"are","What are you up to?","cont"],["He ___ drumming for over thirty years.",["has been","is","was being"],"has been","Begonnen en nog bezig: has been + -ing.","cont"]],
+ r:[{t:"Good small talk is not about saying something clever. Ask an open question, listen to the answer and follow up on a detail. Safe subjects are travel, food and the weekend. Salary and politics can easily make a conversation awkward.",q:[["What is advised?",["Say something clever","Ask open questions and follow up","Talk mainly about yourself"],1],["Which subject is best avoided?",["Food","Travel","Salary"],2]]}],
+ o:[["Schrijf een bericht aan iemand die je lang niet gesproken hebt.",["long time","since","would"],5,"Hi Anna, it has been a long time! I have often thought about you since we last met. A lot has changed here, and I have started a new job. How are you and your family? I would love to catch up over a coffee."]],
+ t:[["You bump into an old colleague. Start a conversation.","Je komt een oud-collega tegen.",["how","have you","since"],30,"Hello, what a surprise! I haven't seen you for ages. How have you been? Are you still working at the same place? I've changed jobs since we last met. We should really have a coffee and catch up."]]});
+
 "use strict";
 const KEY="onderweg-engels-v1", DAY=864e5;
 const fresh=()=>({items:{},concepts:{},skills:{},xp:0,streak:0,last:null,today:0,goal:40,voice:"",rate:.95,placed:false});
@@ -156,6 +311,8 @@ const dstr=(d=new Date())=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 const ITEMS=[];
 LESSONS.forEach(l=>{
  l.w.forEach((w,i)=>ITEMS.push({k:l.id+":w"+i,l,type:"w",en:w[0],nl:w[1]}));
+ (l.o||[]).forEach((o,i)=>ITEMS.push({k:l.id+":o"+i,l,type:"o",task:o[0],need:o[1],min:o[2],model:o[3]}));
+ (l.t||[]).forEach((t,i)=>ITEMS.push({k:l.id+":t"+i,l,type:"t",q:t[0],nl:t[1],need:t[2],min:t[3],model:t[4]}));
  l.s.forEach((s,i)=>ITEMS.push({k:l.id+":s"+i,l,type:"s",nl:s[0],en:s[1],c:s[2],alt:s[3]}));
  l.g.forEach((g,i)=>ITEMS.push({k:l.id+":g"+i,l,type:"g",q:g[0],opts:g[1],a:g[2],why:g[3],c:g[4]}));
  l.r.forEach((r,i)=>r.q.forEach((q,j)=>ITEMS.push({k:l.id+":r"+i+"-"+j,l,type:"r",text:r.t,q:q[0],opts:q[1],a:q[1][q[2]]})));
@@ -270,12 +427,12 @@ function diagnose(u,e){
 /* ---------- oefeningen samenstellen ---------- */
 function makeEx(item,i){
  const s=st(item.k).s, x={item};
- if(item.type==="w"){
-  const kind=s<=1?["en2nl","listenpick"][i%2]:s<=3?["listenpick","nl2en"][i%2]:["typeword","speak"][i%2];
-  x.kind=kind;
- } else if(item.type==="s") x.kind=s<=1?["build","listenbuild","speak"][i%3]:s<=3?["build","speak","dictate"][i%3]:["translate","dictate","speak"][i%3];
+ if(item.type==="w") x.kind=s<1?["nl2en","listenpick","typeword"][i%3]:s<=2?["typeword","listenpick","speak"][i%3]:["typeword","speak","saynl"][i%3];
+ else if(item.type==="s") x.kind=s<1?["build","dictate","speak"][i%3]:s<=2?["translate","speak","dictate"][i%3]:["translate","saynl","dictate"][i%3];
+ else if(item.type==="o") x.kind="write";
+ else if(item.type==="t") x.kind="talk";
  else x.kind=item.type==="g"?"gap":(i%2?"listenread":"read");
- x.skill={en2nl:"Lezen",read:"Lezen",gap:"Schrijven",build:"Schrijven",translate:"Schrijven",typeword:"Schrijven",nl2en:"Lezen",listenpick:"Luisteren",listenbuild:"Luisteren",dictate:"Luisteren",listenread:"Luisteren",speak:"Spreken"}[x.kind];
+ x.skill={en2nl:"Lezen",read:"Lezen",gap:"Schrijven",build:"Schrijven",translate:"Schrijven",typeword:"Schrijven",nl2en:"Lezen",listenpick:"Luisteren",listenbuild:"Luisteren",dictate:"Luisteren",listenread:"Luisteren",speak:"Spreken",saynl:"Spreken",talk:"Spreken",write:"Schrijven"}[x.kind];
  return x;
 }
 function buildSession(pool,quota){
@@ -285,14 +442,14 @@ function buildSession(pool,quota){
   pool.filter(i=>i.type===type).map(i=>[priority(i),i]).sort((a,b)=>b[0]-a[0]).slice(0,n).forEach((p,i)=>out.push(makeEx(p[1],i+off)));
  }
  // elke les minstens één spreekoefening
- if(!out.some(x=>x.kind==="speak")){const x=out.find(x=>x.item.type==="s");if(x){x.kind="speak";x.skill="Spreken"}}
+ if(!out.some(x=>x.skill==="Spreken")){const x=out.find(x=>x.item.type==="s");if(x){x.kind="speak";x.skill="Spreken"}}
  return shuffle(out);
 }
 
 /* ---------- lesverloop ---------- */
 let L=null;
 function start(pool,title,quota){
- L={title,q:buildSession(pool,quota||{w:4,s:5,g:3,r:2}),done:0,right:0,first:0,xp:0};
+ L={title,q:buildSession(pool,quota||{w:5,s:5,g:2,r:2,o:1,t:1}),done:0,right:0,first:0,xp:0};
  if(!L.q.length){alert("Er valt nog niets te herhalen. Doe eerst een les.");return home()}
  L.total=L.q.length; next();
 }
@@ -351,7 +508,9 @@ function render(x){
  } else if(k==="translate"||k==="dictate"||k==="typeword"){
   shell(k==="dictate"?"Typ wat je hoort":"Schrijf in het Engels",(k==="dictate"?`<p>${audioButtons}</p>`:`<div class="card text">${esc(it.nl)}</div>`)+`<input type="text" id="in" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Typ in het Engels">`);
   textInput();if(k==="dictate")wireAudio(it.en);
- } else renderSpeak(x);
+ } else if(k==="write") renderWrite(x);
+ else if(k==="talk") renderTalk(x);
+ else renderSpeak(x);
 }
 
 /* ---------- spreken ---------- */
@@ -364,9 +523,10 @@ function stopMedia(){
 }
 function renderSpeak(x){
  const it=x.item;
- shell("Zeg dit hardop",`<div class="card text"><b>${esc(it.en)}</b><br><span class="mut">${esc(it.nl)}</span></div>
- <p>${audioButtons}<button class="speak" id="mic" title="Spreek" style="background:var(--coral)">🎤</button></p><div id="heard" class="mut">Luister eerst, klik dan op de microfoon.</div><div id="alt"></div>`);
- wireAudio(it.en);
+ const hide=x.kind==="saynl";
+ shell(hide?"Zeg dit in het Engels":"Zeg dit hardop",`<div class="card text">${hide?`<b>${esc(it.nl)}</b>`:`<b>${esc(it.en)}</b><br><span class="mut">${esc(it.nl)}</span>`}</div>
+ <p>${hide?"":audioButtons}<button class="speak" id="mic" title="Spreek" style="background:var(--coral)">🎤</button></p><div id="heard" class="mut">${hide?"Klik op de microfoon en spreek in het Engels.":"Luister eerst, klik dan op de microfoon."}</div><div id="alt"></div>`);
+ if(!hide)wireAudio(it.en);
  $("#skip").textContent="Ik kan nu niet spreken";
  $("#skip").onclick=()=>{L.q.shift();L.total--;next()};
  $("#go").style.display="none";
@@ -376,31 +536,31 @@ function renderSpeak(x){
 function listen(x){
  if(rec){rec.halt();return}
  window.speechSynthesis&&speechSynthesis.cancel();
- const target=norm(x.item.en).split(" "), r=new SR(), mic=$("#mic");
+ const free=x.kind==="talk", target=free?[]:norm(x.item.en).split(" "), r=new SR(), mic=$("#mic");
  let texts=[],err="",done=false,quiet,max,force;
  const end=()=>{
   if(done)return;done=true;clearTimeout(quiet);clearTimeout(max);clearTimeout(force);
   if(rec===r)rec=null; try{r.abort()}catch(e){}
   if(current!==x||answered)return;
   mic.style.outline="";
-  if(texts.length)return judge(x,target,texts);
+  if(texts.length)return free?judgeTalk(x,texts[0]):judge(x,target,texts);
   $("#heard").textContent="Ik heb niets opgevangen"+(err&&err!=="aborted"?" (melding: "+err+")":"")+". Probeer het nog eens of neem jezelf op.";
   selfButton(x);
  };
  r.halt=()=>{try{r.stop()}catch(e){} clearTimeout(force);force=setTimeout(end,1500)};
- r.lang="en-GB";r.interimResults=true;r.continuous=false;r.maxAlternatives=4;
+ r.lang="en-GB";r.interimResults=true;r.continuous=free;r.maxAlternatives=4;
  r.onresult=e=>{
   const res=Array.from(e.results),t=[];
   for(let k=0;k<4;k++){if(k&&!res.some(a=>a[k]))break;t.push(res.map(a=>(a[k]||a[0]).transcript).join(" ").trim())}
   if(!t[0])return;texts=t;
   $("#heard").textContent="Ik hoor: "+t[0];
-  clearTimeout(quiet);quiet=setTimeout(r.halt,1800);
+  clearTimeout(quiet);quiet=setTimeout(r.halt,free?3500:1800);
  };
  r.onerror=e=>{err=e.error};
  r.onend=end;
  rec=r;$("#heard").textContent="Ik luister… tik nog eens op de microfoon als je klaar bent.";
  mic.style.outline="5px solid var(--sun)";
- try{r.start();max=setTimeout(r.halt,9000)}catch(e){err=e.name;end()}
+ try{r.start();max=setTimeout(r.halt,free?60000:14000)}catch(e){err=e.name;end()}
 }
 function judge(x,target,texts){
  let best={sc:-1};
@@ -408,13 +568,16 @@ function judge(x,target,texts){
   const hits=target.map(w=>{const i=left.indexOf(w);if(i>=0){left.splice(i,1);return true}return false});
   const sc=hits.filter(Boolean).length/target.length;if(sc>best.sc)best={sc,hits,text}}
  const html=target.map((w,i)=>`<span class="${best.hits[i]?"w-ok":"w-no"}">${esc(w)}</span>`).join(" ");
+ const answers=x.kind==="saynl"?(x.item.alt||[]):[];
+ if(answers.some(a=>norm(a)===norm(texts[0])))return grade(true,[],"Goed gezegd!");
  $("#heard").innerHTML=`Ik hoorde: “${esc(best.text)}”<br>${html}`;
  if(best.sc>=0.75)return grade(true,[],"Goed verstaanbaar!");
  $("#heard").innerHTML+=`<br>Luister nog eens en probeer de rood onderstreepte woorden opnieuw.`;
- x.tries=(x.tries||0)+1;if(x.tries>=3)grade(false,["Oefen de rode woorden rustig met de 🐢-knop."]);
+ x.tries=(x.tries||0)+1;if(x.kind==="saynl")selfButton(x);if(x.tries>=3)grade(false,["Oefen de rode woorden rustig met de 🐢-knop."]);
 }
 function selfButton(x){$("#alt").innerHTML=`<button class="btn ghost" id="self">Neem jezelf op</button>`;$("#self").onclick=()=>selfCheck(x)}
 async function selfCheck(x){
+ if(x.kind==="saynl")$("#alt").dataset.answer=x.item.en;
  if(recorder&&recorder.state==="recording"){recorder.stop();return}
  try{
   stream=await navigator.mediaDevices.getUserMedia({audio:true});
@@ -423,7 +586,7 @@ async function selfCheck(x){
   recorder.ondataavailable=e=>chunks.push(e.data);
   recorder.onstop=()=>{stream&&stream.getTracks().forEach(t=>t.stop());if(current!==x||answered)return;
    const url=URL.createObjectURL(new Blob(chunks,{type:chunks[0]&&chunks[0].type}));
-   $("#heard").innerHTML="Vergelijk jouw opname met het voorbeeld.";
+   $("#heard").innerHTML="Vergelijk jouw opname met het voorbeeld: <b>"+esc(x.item.en||x.item.model)+"</b>";
    $("#alt").innerHTML=`<audio controls src="${url}"></audio><p><button class="btn" id="y">Klonk goed</button> <button class="btn ghost" id="n">Nog oefenen</button></p>`;
    $("#y").onclick=()=>grade(true,[]);$("#n").onclick=()=>grade(false,[])};
   recorder.start();$("#heard").textContent="Opname loopt. Klik nogmaals op de microfoon om te stoppen.";
@@ -431,6 +594,47 @@ async function selfCheck(x){
  }catch(e){$("#heard").textContent="Geen toegang tot de microfoon. Zeg de zin hardop en beoordeel jezelf.";
   $("#alt").innerHTML=`<p><button class="btn" id="y">Ging goed</button> <button class="btn ghost" id="n">Nog oefenen</button></p>`;
   $("#y").onclick=()=>grade(true,[]);$("#n").onclick=()=>grade(false,[])}
+}
+
+/* ---------- vrij schrijven en spreken ---------- */
+const skipOpen=label=>{$("#skip").textContent=label;$("#skip").onclick=()=>{L.q.shift();L.total--;next()}};
+function writingChecks(t,it){
+ const out=[],low=t.toLowerCase(),n=t.split(/[.!?]+/).filter(p=>p.trim().split(/\s+/).length>1).length;
+ if(n<it.min)out.push(`Schrijf minstens ${it.min} zinnen (nu ${n}).`);
+ const miss=it.need.filter(w=>!low.includes(w));if(miss.length)out.push(`Gebruik ook: <b>${miss.join(", ")}</b>.`);
+ if(/(^|[^A-Za-z])i([^A-Za-z]|$)/.test(t))out.push("‘I’ (ik) schrijf je altijd met een hoofdletter.");
+ if(/(^|[.!?]\s+)[a-z]/.test(t))out.push("Begin elke zin met een hoofdletter.");
+ let m;
+ if(m=low.match(/\b(he|she|it) (go|work|have|live|like|want|do|don't|make|take)\b/))if(!new RegExp("\\b(does|did|will|can|could|would|should|must)( not|n't)? "+m[0]).test(low))out.push(`Controleer ‘${m[0]}’: bij he/she/it hoort een s (goes, has, doesn't).`);
+ if(m=low.match(/\bdid(n't| not)? (\w+ )?(went|saw|had|was|took|ate|bought|got)\b/))out.push(`Na did komt het hele werkwoord: controleer ‘${m[0]}’.`);
+ if(m=low.match(/\ba [aeio]\w+/))out.push(`Waarschijnlijk ‘an’ in plaats van ‘a’: ${m[0]}.`);
+ if(m=low.match(/\bmore \w+er than\b/))out.push(`Niet ‘more’ én -er samen: ${m[0]}.`);
+ return out;
+}
+function selfRate(extra){
+ $("#alt").innerHTML=`${extra}<p><button class="btn" id="y">Goed genoeg</button> <button class="btn ghost" id="n">Nog oefenen</button></p>`;
+ $("#y").onclick=()=>grade(true,[]);$("#n").onclick=()=>grade(false,[]);
+}
+const modelHTML=it=>`<div class="rule"><b>Voorbeeld</b><br>${esc(it.model)}</div>`;
+function renderWrite(x){
+ const it=x.item;
+ shell("Schrijfopdracht",`<div class="card text">${esc(it.task)}<br><span class="mut">Minstens ${it.min} zinnen. Gebruik: ${it.need.join(", ")}.</span></div>
+ <textarea id="in" rows="7" spellcheck="false" autocorrect="off" style="font:inherit;width:100%;padding:14px;border-radius:14px;border:2px solid var(--line)"></textarea><div id="alt"></div>`);
+ skipOpen("Sla over");const i=$("#in"),go=$("#go");i.oninput=()=>{go.disabled=!i.value.trim()};
+ go.onclick=()=>{const c=writingChecks(i.value.trim(),it);
+  selfRate((c.length?`<div class="rule"><b>Kijk hier nog eens naar</b><br>${c.join("<br>")}</div>`:`<div class="rule">De automatische controle vindt niets. Die ziet niet alle fouten.</div>`)+modelHTML(it)+`<p class="mut">Je kunt je tekst nog verbeteren en opnieuw controleren. Vergelijk daarna met het voorbeeld.</p>`)};
+}
+function judgeTalk(x,text){
+ const it=x.item,n=text.trim().split(/\s+/).length,used=it.need.filter(w=>text.toLowerCase().includes(w));
+ $("#heard").innerHTML=`Ik hoorde: “${esc(text)}”`;
+ selfRate(`<div class="rule">${n} woorden (doel: ${it.min}). Gebruikt: ${used.join(", ")||"geen van de tips"}.</div>`+modelHTML(it));
+}
+function renderTalk(x){
+ const it=x.item;
+ shell("Spreek vrij",`<div class="card text"><b>${esc(it.q)}</b><br><span class="mut">${esc(it.nl)}<br>Minstens ${it.min} woorden. Tip: ${it.need.join(", ")}.</span></div>
+ <p>${audioButtons}<button class="speak" id="mic" title="Spreek" style="background:var(--coral)">🎤</button></p><div id="heard" class="mut">Klik op de microfoon en vertel. Klik nogmaals als je klaar bent.</div><div id="alt"></div>`);
+ wireAudio(it.q);skipOpen("Ik kan nu niet spreken");$("#go").style.display="none";
+ $("#mic").onclick=()=>SR?listen(x):selfCheck(x);
 }
 
 /* ---------- nakijken ---------- */
@@ -446,8 +650,10 @@ function submit(){
 function grade(ok,hints,note){
  if(answered)return;answered=true;
  const x=current,it=x.item;
+ const copy=v=>v===undefined?v:JSON.parse(JSON.stringify(v));
+ const before={item:copy(S.items[it.k])||{s:0,n:0,w:0,due:0},concept:it.c?cscore(it.c):0,skill:copy(S.skills[x.skill])||{ok:0,n:0}};
  record(x,ok);
- const right=x.correct!==undefined?x.correct:it.en;
+ const right=x.correct!==undefined?x.correct:it.en||it.model;
  let extra="";
  if(!ok){
   if(it.why)extra+=`<div class="rule">${esc(it.why)}</div>`;
@@ -456,8 +662,12 @@ function grade(ok,hints,note){
   if(it.type==="r")extra+=`<div class="rule text">${esc(it.text)}</div>`;
  }
  const f=$("#foot");f.className="foot "+(ok?"ok":"no");
- f.innerHTML=`<div><div class="row"><div><b>${ok?"✅ "+(note&&!/spelling/.test(note)?note:"Goed zo!"):"❌ Nog niet helemaal"}</b><br>${ok?(note&&/spelling/.test(note)?note:""):"Het goede antwoord: <b>"+esc(right)+"</b>"}</div><button class="btn" id="cont">Verder</button></div>${extra}</div>`;
+ f.innerHTML=`<div><div class="row"><div><b>${ok?"✅ "+(note&&!/spelling/.test(note)?note:"Goed zo!"):"❌ Nog niet helemaal"}</b><br>${ok?(note&&/spelling/.test(note)?note:""):(x.kind==="write"||x.kind==="talk"?"Voorbeeld: <b>":"Het goede antwoord: <b>")+esc(right)+"</b>"}</div><button class="btn" id="cont">Verder</button></div>${extra}</div>`;
  $("#cont").onclick=advance;$("#cont").focus();
+ if(!ok&&(x.kind==="translate"||x.kind==="typeword")&&getAnswer().trim()){
+  const b=document.createElement("button");b.className="tile";b.textContent="Mijn antwoord was ook goed";$("#foot>div").appendChild(b);
+  b.onclick=()=>{S.items[it.k]=before.item;if(it.c)S.concepts[it.c]=before.concept;S.skills[x.skill]=before.skill;answered=false;grade(true,[],"Goedgekeurd")};
+ }
 }
 function advance(){
  const x=L.q.shift(),ok=$("#foot").classList.contains("ok");
@@ -476,7 +686,7 @@ function finish(){
 
 /* ---------- instaptest ---------- */
 function placement(){
- const qs=LESSONS.flatMap(l=>l.concepts.length>2?l.concepts.map(c=>ITEMS.find(i=>i.l===l&&i.c===c&&i.type==="g")):l.concepts.map(c=>ITEMS.find(i=>i.l===l&&i.c===c&&i.type==="g")));
+ const qs=Object.keys(CONCEPTS).map(c=>ITEMS.find(i=>i.c===c&&i.type==="g"));
  let n=0;const res={};
  const step=()=>{
   if(n>=qs.length){
@@ -523,14 +733,14 @@ function progress(){
  app.innerHTML=`<h1>Voortgang</h1><p>${known.length} onderdelen beheerst · ${seen.length} geoefend · ${ITEMS.length} totaal</p>
  <div class="card"><h2>Vaardigheden</h2>${["Lezen","Luisteren","Schrijven","Spreken"].map(n=>{const s=S.skills[n];return bar(n,s?s.ok/s.n*100:0,s?Math.round(s.ok/s.n*100)+"%":"–")}).join("")}</div>
  <div class="card"><h2>Grammatica</h2>${Object.entries(CONCEPTS).map(([k,c])=>bar(c.t,(k in S.concepts)?cscore(k)*100:0,(k in S.concepts)?Math.round(cscore(k)*100)+"%":"–")).join("")}</div>
- ${hard.length?`<div class="card"><h2>Nog lastig</h2>${hard.slice(0,10).map(i=>`<p>${esc(i.type==="g"?i.q.replace("___","["+i.a+"]"):i.type==="r"?i.q:i.en+" — "+i.nl)}</p>`).join("")}</div>`:""}`;
+ ${hard.length?`<div class="card"><h2>Nog lastig</h2>${hard.slice(0,10).map(i=>`<p>${esc(i.type==="o"?i.task:i.type==="t"?i.q:i.type==="g"?i.q.replace("___","["+i.a+"]"):i.type==="r"?i.q:i.en+" — "+i.nl)}</p>`).join("")}</div>`:""}`;
 }
 function settings(){
  stopMedia();L=null;header("settings");loadVoices();
  app.innerHTML=`<h1>Instellingen</h1><div class="card"><p>Stem<br><select id="voice"><option value="">Automatisch</option>${voices.map(v=>`<option ${v.name===S.voice?"selected":""} value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join("")}</select> <button class="tile" id="test">🔊 test</button></p>
  <p>Spreeksnelheid<br><select id="rate">${[[.8,"Rustig"],[.95,"Normaal"],[1.1,"Vlot"]].map(r=>`<option value="${r[0]}" ${S.rate==r[0]?"selected":""}>${r[1]}</option>`).join("")}</select></p>
  <p>Dagdoel<br><select id="goal">${[20,40,80].map(g=>`<option ${S.goal==g?"selected":""}>${g}</option>`).join("")}</select> XP</p></div>
- <p class="mut">Versie 2</p>
+ <p class="mut">Versie 3</p>
  <div class="card"><h2>Voortgang bewaren</h2><p class="mut">Je voortgang staat in deze browser. Maak af en toe een reservekopie.</p><button class="btn ghost" id="exp">Exporteer</button> <label class="btn ghost" style="display:inline-block">Importeer<input type="file" id="imp" accept=".json" hidden></label> <button class="btn ghost" id="reset">Wis alles</button></div>`;
  $("#voice").onchange=e=>{S.voice=e.target.value;save()};$("#rate").onchange=e=>{S.rate=+e.target.value;save()};$("#goal").onchange=e=>{S.goal=+e.target.value;save()};
  $("#test").onclick=()=>say("Hello, nice to meet you.");
@@ -539,7 +749,7 @@ function settings(){
  $("#reset").onclick=()=>{if(confirm("Alle voortgang wissen?")){S=fresh();save();home()}};
 }
 document.addEventListener("keydown",e=>{
- if(e.key!=="Enter"||!L||e.target.tagName==="BUTTON"||e.target.tagName==="SUMMARY")return;
+ if(e.key!=="Enter"||!L||e.target.tagName==="BUTTON"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SUMMARY")return;
  e.preventDefault(); if(answered)advance(); else submit();
 });
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>({home,grammar,progress,settings}[b.dataset.t])());
