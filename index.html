@@ -661,7 +661,7 @@ function renderWrite(x){
  shuffle(bare.map((w,i)=>i).filter(i=>bare[i].length>=5&&!/^[A-Z]/.test(bare[i]))).forEach(i=>{if(gaps.length<4&&!gaps.some(g=>bare[g].toLowerCase()===bare[i].toLowerCase()))gaps.push(i)});
  gaps.sort((a,b)=>a-b);
  const bank=shuffle(gaps.map(i=>bare[i])),picked=gaps.map(()=>null);
- shell("Maak het verhaal compleet",`<p class="mut">${esc(it.task)}</p><div style="position:sticky;top:96px;background:var(--bg);padding:4px 0;z-index:2">${bank.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join("")}</div><div class="card text" id="story" style="line-height:2.2"></div>`);
+ shell("Maak het verhaal compleet",`<p class="mut">Tik de woorden aan in de volgorde van de open plekken.</p><div style="position:sticky;top:96px;background:var(--bg);padding:4px 0;z-index:2">${bank.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join("")}</div><div class="card text" id="story" style="line-height:2.2"></div>`);
  x.correct=undefined;
  const draw=()=>{
   $("#story").innerHTML=parts.map((w,i)=>{const g=gaps.indexOf(i);if(g<0)return esc(w);const p=picked[g];
