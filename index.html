@@ -24,18 +24,21 @@ input[type=text]{font:inherit;width:100%;padding:14px;border-radius:14px;border:
 .progress{height:14px;background:var(--line);border-radius:9px;overflow:hidden;flex:1}.progress i{display:block;height:100%;background:var(--ok);transition:width .3s}
 .top{display:flex;gap:14px;align-items:center}.x{background:none;border:0;font-size:24px;color:var(--mut);cursor:pointer}
 .speak{width:62px;height:62px;border-radius:18px;border:0;background:var(--sea);color:#fff;font-size:28px;cursor:pointer;box-shadow:0 4px 0 var(--sead);margin-right:10px}.speak.slow{background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:24px}
-.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:16px;max-height:60vh;overflow:auto}.foot>div{max-width:690px;margin:0 auto}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:16px;max-height:72vh;overflow:auto}.foot>div{max-width:690px;margin:0 auto}
 .foot.ok{background:var(--okbg)}.foot.no{background:var(--nobg)}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .rule{background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0;font-size:16px}
 .bar{display:flex;align-items:center;gap:10px;margin:8px 0}.bar b{width:44%;font-weight:600;font-size:15px}
 .text{white-space:pre-line;font-size:18px}.w-ok{color:var(--ok);font-weight:700}.w-no{color:var(--coral);text-decoration:underline}
 select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);max-width:100%}
 details{margin:10px 0}summary{cursor:pointer;font-weight:700}
+.bubble{position:relative;background:#fff;border:2px solid var(--coral);border-radius:18px;padding:12px 16px;margin:18px 0 6px;font-size:16px}
+.bubble:before{content:"";position:absolute;top:-10px;left:28px;width:16px;height:16px;background:#fff;border-left:2px solid var(--coral);border-top:2px solid var(--coral);transform:rotate(45deg)}
+.bubble p{margin:8px 0}
 @media(max-width:600px){header{gap:8px;padding:8px 12px}.logo{font-size:18px;flex:1 0 50%}nav{order:3;width:100%;display:flex;justify-content:space-between}main{padding:16px 14px 180px}h1{font-size:23px}
 .stop,.stop:nth-child(odd),.stop:nth-child(even){align-self:stretch;width:auto;margin:0}.ring{width:74px;height:74px}.ring span{width:60px;height:60px;font-size:28px}.card{padding:15px}.row .btn{padding:12px 16px}}
 .foot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}button{touch-action:manipulation}
 </style></head><body>
-<header><span class="logo">⛵ Onderweg · Engels</span><nav><button data-t="home">Route</button><button data-t="grammar">Grammatica</button><button data-t="progress">Voortgang</button><button data-t="settings">⚙︎</button></nav><span class="stat" id="streak"></span><span class="stat" id="xp"></span></header>
+<header><span class="logo">⛵ Onderweg · Engels</span><nav><button data-t="home">Route</button><button data-t="progress">Voortgang</button><button data-t="settings">⚙︎</button></nav><span class="stat" id="streak"></span><span class="stat" id="xp"></span></header>
 <main id="app"></main>
 <script>
 const CONCEPTS = {
@@ -402,28 +405,53 @@ function check(input,answers){
 function diagnose(u,e){
  const h=[],miss=e.slice(),extra=[];
  u.forEach(w=>{const i=miss.indexOf(w);i>=0?miss.splice(i,1):extra.push(w)});
- if(!miss.length&&!extra.length)return["De woorden kloppen, maar de <b>volgorde</b> niet. In het Engels is de volgorde meestal: wie – doet – wat – waar – wanneer."];
+ const add=(t,c)=>{if(!h.some(x=>x.t===t))h.push({t,c})};
+ if(!miss.length&&!extra.length){add("Je hebt de goede woorden, maar in de verkeerde <b>volgorde</b>. Engels houdt vast aan: wie – doet – wat – waar – wanneer. Anders dan in het Nederlands schuift het werkwoord niet naar achteren of vóór het onderwerp (behalve in vragen).");return h}
  const third=/\b(he|she|it|brother|sister|friend)\b/.test(e.join(" "));
- const IRR={go:"went",see:"saw",eat:"ate",buy:"bought",take:"took",have:"had",sleep:"slept",leave:"left"};
- for(const m of miss.slice()){
-  const s=extra.find(x=>m===x+"s"||m===x+"es");
-  if(s){h.push(third?`Bij he/she/it krijgt het werkwoord een s: <b>${m}</b>, niet ${s}.`:`Hier hoort een s: <b>${m}</b> (meervoud).`);continue}
+ const IRR={go:"went",see:"saw",eat:"ate",buy:"bought",take:"took",have:"had",sleep:"slept",leave:"left",steal:"stole",get:"got",grow:"grew",set:"set"};
+ for(const m of miss){
+  const sx=extra.find(x=>m===x+"s"||m===x+"es");
+  if(sx){third?add(`Je schreef <b>${sx}</b>, het moet <b>${m}</b> zijn. Het onderwerp is he, she of it (één persoon of ding), en dan krijgt het werkwoord een s.`,"third"):add(`Je schreef <b>${sx}</b>, het moet <b>${m}</b> zijn: het gaat om meer dan één, dus er komt een s bij.`);continue}
   const p=extra.find(x=>IRR[x]===m||m===x+"ed"||m===x+"d");
-  if(p){h.push(`Het is voorbij, dus verleden tijd: <b>${m}</b>, niet ${p}.`);continue}
+  if(p){add(`Je schreef <b>${p}</b>, maar het is al gebeurd. Dan gebruik je de verleden tijd: <b>${m}</b>.`,"past");continue}
   const g=extra.find(x=>m===x+"ing");
-  if(g){h.push(`Hier hoort de -ing-vorm: <b>${m}</b>.`);continue}
-  if(["a","an","the"].includes(m))h.push(`Let op het lidwoord: <b>${m}</b> ontbreekt of is anders.`);
-  else if(["do","does","did"].includes(m))h.push(`Voor deze vraag of ontkenning heb je <b>${m}</b> nodig.`);
-  else if(["am","is","are","was","were"].includes(m))h.push(`Gebruik hier <b>${m}</b> (vorm van ‘to be’).`);
-  else if(["at","on","in","to","for","from","of"].includes(m))h.push(`Let op het voorzetsel: <b>${m}</b>.`);
+  if(g){add(`Je schreef <b>${g}</b>, het moet <b>${m}</b> zijn. Na am/is/are voor iets wat nu bezig is (of na een voorzetsel) komt de -ing-vorm.`,"cont");continue}
+  if(["a","an"].includes(m))add(`Hier hoort <b>${m}</b>. Bij één telbaar ding staat in het Engels een lidwoord: ‘an’ voor een klinkerklank, anders ‘a’.`,"quant");
+  else if(m==="the")add("Hier hoort <b>the</b>: je bedoelt een bepaald ding dat jij en de ander kennen.");
+  else if(["do","does","did"].includes(m))add(`Hier hoort <b>${m}</b>. Een Engelse vraag of ontkenning met een gewoon werkwoord kan niet zonder hulpwerkwoord: do bij I/you/we/they, does bij he/she/it, did voor het verleden.`,m==="did"?"did":"dodoes");
+  else if(["am","is","are","was","were"].includes(m))add(`Hier hoort <b>${m}</b>. De vorm van ‘to be’ past bij het onderwerp en de tijd: I am/was, he is/was, you/we/they are/were.`,m[0]==="w"?"did":"cont");
+  else if(["at","on","in","to","for","from","of","by","since"].includes(m))add(`Hier hoort het voorzetsel <b>${m}</b>. Voorzetsels kun je niet letterlijk uit het Nederlands vertalen; leer ze samen met de woorden eromheen.`,"prep");
  }
  if(!h.length){
-  if(miss.length)h.push(`Dit ontbreekt of is anders: <b>${esc(miss.join(", "))}</b>.`);
-  if(extra.length)h.push(`Dit hoort er niet: <b>${esc(extra.join(", "))}</b>.`);
+  if(miss.length)add(`Dit ontbreekt of is anders: <b>${esc(miss.join(", "))}</b>.`);
+  if(extra.length)add(`Dit hoort er niet: <b>${esc(extra.join(", "))}</b>.`);
  }
  return h;
 }
 
+/* ---------- tekstballon ---------- */
+function bubble(body,c){
+ const g=c&&CONCEPTS[c];
+ return `<div class="bubble"><b>💬 Waarom?</b><div>${body}</div>${g?`<details><summary>Meer uitleg en voorbeelden</summary><p>${g.r}</p><p>${g.ex.map(e=>`<i>${e[0]}</i><br><span class="mut">${e[1]}</span>`).join("<br>")}</p><p>💡 ${g.tip}</p></details>`:""}</div>`;
+}
+function marked(a,b){ // woorden uit a die niet in b staan, worden rood
+ const left=norm(b).split(" ");
+ return a.split(/\s+/).map(w=>{const ok=norm(w).split(" ").every(n=>{const i=left.indexOf(n);if(i<0)return false;left.splice(i,1);return true});return ok?esc(w):`<span class="w-no">${esc(w)}</span>`}).join(" ");
+}
+function explain(x,hints){
+ const it=x.item,g=it.c&&CONCEPTS[it.c];
+ if(x.kind==="gap"){
+  const mine=getAnswer();
+  return bubble((mine?`<span class="w-no">${esc(mine)}</span> past hier niet. `:"")+esc(it.why),it.c);
+ }
+ if(it.type!=="s")return "";
+ let body="",c=it.c;
+ const typed=(getAnswer&&x.kind!=="speak"&&x.kind!=="saynl")?String(getAnswer()||"").trim():"";
+ if(typed)body+=`<p>Jij: ${marked(typed,it.en)}</p>`;
+ if(hints.length){body+=hints.map(h=>h.t||h).join("<br><br>");c=(hints.find(h=>h.c)||{}).c||it.c}
+ else if(g)body+=g.r;
+ return body?bubble(body,c):"";
+}
 /* ---------- oefeningen samenstellen ---------- */
 function makeEx(item,i){
  const s=st(item.k).s, x={item};
@@ -602,13 +630,13 @@ function writingChecks(t,it){
  const out=[],low=t.toLowerCase(),n=t.split(/[.!?]+/).filter(p=>p.trim().split(/\s+/).length>1).length;
  if(n<it.min)out.push(`Schrijf minstens ${it.min} zinnen (nu ${n}).`);
  const miss=it.need.filter(w=>!low.includes(w));if(miss.length)out.push(`Gebruik ook: <b>${miss.join(", ")}</b>.`);
- if(/(^|[^A-Za-z])i([^A-Za-z]|$)/.test(t))out.push("‘I’ (ik) schrijf je altijd met een hoofdletter.");
- if(/(^|[.!?]\s+)[a-z]/.test(t))out.push("Begin elke zin met een hoofdletter.");
+ if(/(^|[^A-Za-z])i([^A-Za-z]|$)/.test(t))out.push("‘I’ (ik) schrijf je altijd met een hoofdletter, ook midden in een zin. Dat is een vaste Engelse regel.");
+ if(/(^|[.!?]\s+)[a-z]/.test(t))out.push("Een nieuwe zin begint met een hoofdletter.");
  let m;
- if(m=low.match(/\b(he|she|it) (go|work|have|live|like|want|do|don't|make|take)\b/))if(!new RegExp("\\b(does|did|will|can|could|would|should|must)( not|n't)? "+m[0]).test(low))out.push(`Controleer ‘${m[0]}’: bij he/she/it hoort een s (goes, has, doesn't).`);
- if(m=low.match(/\bdid(n't| not)? (\w+ )?(went|saw|had|was|took|ate|bought|got)\b/))out.push(`Na did komt het hele werkwoord: controleer ‘${m[0]}’.`);
- if(m=low.match(/\ba [aeio]\w+/))out.push(`Waarschijnlijk ‘an’ in plaats van ‘a’: ${m[0]}.`);
- if(m=low.match(/\bmore \w+er than\b/))out.push(`Niet ‘more’ én -er samen: ${m[0]}.`);
+ if(m=low.match(/\b(he|she|it) (go|work|have|live|like|want|do|don't|make|take)\b/))if(!new RegExp("\\b(does|did|will|can|could|would|should|must)( not|n't)? "+m[0]).test(low))out.push(`Controleer ‘${m[0]}’: bij he/she/it (één persoon of ding) krijgt het werkwoord een s: goes, has, doesn't.`);
+ if(m=low.match(/\bdid(n't| not)? (\w+ )?(went|saw|had|was|took|ate|bought|got)\b/))out.push(`Controleer ‘${m[0]}’: did geeft al aan dat het verleden tijd is, dus het werkwoord erna blijft heel (did go, niet did went).`);
+ if(m=low.match(/\ba [aeio]\w+/))out.push(`‘${m[0]}’: voor een klinkerklank gebruik je an, omdat dat makkelijker uitspreekt.`);
+ if(m=low.match(/\bmore \w+er than\b/))out.push(`‘${m[0]}’: -er betekent al ‘meer’, dus more erbij is dubbel.`);
  return out;
 }
 function selfRate(extra){
@@ -622,7 +650,7 @@ function renderWrite(x){
  <textarea id="in" rows="7" spellcheck="false" autocorrect="off" style="font:inherit;width:100%;padding:14px;border-radius:14px;border:2px solid var(--line)"></textarea><div id="alt"></div>`);
  skipOpen("Sla over");const i=$("#in"),go=$("#go");i.oninput=()=>{go.disabled=!i.value.trim()};
  go.onclick=()=>{const c=writingChecks(i.value.trim(),it);
-  selfRate((c.length?`<div class="rule"><b>Kijk hier nog eens naar</b><br>${c.join("<br>")}</div>`:`<div class="rule">De automatische controle vindt niets. Die ziet niet alle fouten.</div>`)+modelHTML(it)+`<p class="mut">Je kunt je tekst nog verbeteren en opnieuw controleren. Vergelijk daarna met het voorbeeld.</p>`)};
+  selfRate((c.length?c.map(t=>bubble(t)).join(""):`<div class="rule">De automatische controle vindt niets. Die ziet niet alle fouten.</div>`)+modelHTML(it)+`<p class="mut">Je kunt je tekst nog verbeteren en opnieuw controleren. Vergelijk daarna met het voorbeeld.</p>`)};
 }
 function judgeTalk(x,text){
  const it=x.item,n=text.trim().split(/\s+/).length,used=it.need.filter(w=>text.toLowerCase().includes(w));
@@ -656,9 +684,8 @@ function grade(ok,hints,note){
  const right=x.correct!==undefined?x.correct:it.en||it.model;
  let extra="";
  if(!ok){
-  if(it.why)extra+=`<div class="rule">${esc(it.why)}</div>`;
-  if(hints.length)extra+=`<div class="rule">${hints.join("<br>")}</div>`;
-  if(it.c){const c=CONCEPTS[it.c];extra+=`<details ${it.why||hints.length?"":"open"}><summary>Grammatica: ${c.t}</summary><div class="rule">${c.r}<br><br>${c.ex.map(e=>`<i>${e[0]}</i> – ${e[1]}`).join("<br>")}<br><br>💡 ${c.tip}</div></details>`}
+  extra=explain(x,hints);
+  if(!extra&&hints.length)extra=`<div class="rule">${hints.map(h=>h.t||h).join("<br>")}</div>`;
   if(it.type==="r")extra+=`<div class="rule text">${esc(it.text)}</div>`;
  }
  const f=$("#foot");f.className="foot "+(ok?"ok":"no");
@@ -721,11 +748,6 @@ function home(){
  $("#review")&&($("#review").onclick=()=>start(ITEMS.filter(i=>st(i.k).n),"Herhalen"));
  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const l=LESSONS[+b.dataset.l];start(ITEMS.filter(i=>i.l===l),l.title)});
 }
-function grammar(){
- stopMedia();L=null;header("grammar");
- app.innerHTML=`<h1>Grammatica</h1>`+Object.values(CONCEPTS).map(c=>`<details class="card"><summary>${c.t}</summary><p>${c.r}</p>${c.ex.map(e=>`<p><button class="tile" data-say="${esc(e[0])}">🔊</button> <i>${e[0]}</i><br><span class="mut">${e[1]}</span></p>`).join("")}<p>💡 ${c.tip}</p></details>`).join("");
- document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
-}
 function progress(){
  stopMedia();L=null;header("progress");
  const bar=(n,p,t)=>`<div class="bar"><b>${n}</b><div class="progress"><i style="width:${p}%"></i></div><span class="mut">${t}</span></div>`;
@@ -740,7 +762,7 @@ function settings(){
  app.innerHTML=`<h1>Instellingen</h1><div class="card"><p>Stem<br><select id="voice"><option value="">Automatisch</option>${voices.map(v=>`<option ${v.name===S.voice?"selected":""} value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join("")}</select> <button class="tile" id="test">🔊 test</button></p>
  <p>Spreeksnelheid<br><select id="rate">${[[.8,"Rustig"],[.95,"Normaal"],[1.1,"Vlot"]].map(r=>`<option value="${r[0]}" ${S.rate==r[0]?"selected":""}>${r[1]}</option>`).join("")}</select></p>
  <p>Dagdoel<br><select id="goal">${[20,40,80].map(g=>`<option ${S.goal==g?"selected":""}>${g}</option>`).join("")}</select> XP</p></div>
- <p class="mut">Versie 3</p>
+ <p class="mut">Versie 4</p>
  <div class="card"><h2>Voortgang bewaren</h2><p class="mut">Je voortgang staat in deze browser. Maak af en toe een reservekopie.</p><button class="btn ghost" id="exp">Exporteer</button> <label class="btn ghost" style="display:inline-block">Importeer<input type="file" id="imp" accept=".json" hidden></label> <button class="btn ghost" id="reset">Wis alles</button></div>`;
  $("#voice").onchange=e=>{S.voice=e.target.value;save()};$("#rate").onchange=e=>{S.rate=+e.target.value;save()};$("#goal").onchange=e=>{S.goal=+e.target.value;save()};
  $("#test").onclick=()=>say("Hello, nice to meet you.");
@@ -752,6 +774,6 @@ document.addEventListener("keydown",e=>{
  if(e.key!=="Enter"||!L||e.target.tagName==="BUTTON"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SUMMARY")return;
  e.preventDefault(); if(answered)advance(); else submit();
 });
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>({home,grammar,progress,settings}[b.dataset.t])());
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>({home,progress,settings}[b.dataset.t])());
 home();
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
