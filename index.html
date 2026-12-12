@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="icon.png"><title>Onderweg – Engels</title>
+<style>
+:root{--bg:#fbf7ef;--card:#fff;--ink:#17323a;--mut:#667d83;--line:#e6ddcc;--sea:#0f8b8d;--sead:#0a6567;--sun:#f2a541;--coral:#e4574c;--ok:#2e9e6a;--okbg:#e3f5ec;--nobg:#fdeae7}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;color:var(--sea);margin-right:auto}.stat{font-weight:700}
+nav button{background:none;border:0;font:inherit;font-weight:700;color:var(--mut);padding:6px 10px;border-radius:10px;cursor:pointer}nav button.on{background:#e2f2f1;color:var(--sead)}
+main{max-width:720px;margin:0 auto;padding:24px 18px 140px}h1{font-size:27px;margin:4px 0 6px}h2{font-size:21px;margin:0 0 14px}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 22px;background:var(--sea);color:#fff;box-shadow:0 4px 0 var(--sead);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sead)}.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.path{display:flex;flex-direction:column;gap:22px;margin-top:26px}.stop{display:flex;align-items:center;gap:16px;cursor:pointer;background:none;border:0;font:inherit;color:inherit;text-align:left;padding:0;width:320px;max-width:100%}
+.stop:nth-child(even){align-self:flex-end}.stop:nth-child(odd){align-self:flex-start;margin-left:30px}
+.ring{flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--line) 0)}
+.ring span{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px}
+.badge{display:inline-block;background:var(--sun);color:#4a2c00;border-radius:8px;font-size:12px;font-weight:800;padding:2px 8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);border-radius:14px;padding:13px 16px;margin:9px 0;cursor:pointer;color:var(--ink)}
+.opt.sel{border-color:var(--sea);background:#e2f2f1}
+.tile{font:inherit;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);border-radius:12px;padding:8px 13px;margin:4px;cursor:pointer;color:var(--ink)}.tile.used{visibility:hidden}
+.answer{min-height:62px;border-bottom:2px solid var(--line);margin-bottom:14px;padding:4px 0}
+input[type=text]{font:inherit;width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}input:focus{outline:none;border-color:var(--sea)}
+.progress{height:14px;background:var(--line);border-radius:9px;overflow:hidden;flex:1}.progress i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.top{display:flex;gap:14px;align-items:center}.x{background:none;border:0;font-size:24px;color:var(--mut);cursor:pointer}
+.speak{width:62px;height:62px;border-radius:18px;border:0;background:var(--sea);color:#fff;font-size:28px;cursor:pointer;box-shadow:0 4px 0 var(--sead);margin-right:10px}.speak.slow{background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:24px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:16px;max-height:60vh;overflow:auto}.foot>div{max-width:690px;margin:0 auto}
+.foot.ok{background:var(--okbg)}.foot.no{background:var(--nobg)}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rule{background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0;font-size:16px}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0}.bar b{width:44%;font-weight:600;font-size:15px}
+.text{white-space:pre-line;font-size:18px}.w-ok{color:var(--ok);font-weight:700}.w-no{color:var(--coral);text-decoration:underline}
+select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);max-width:100%}
+details{margin:10px 0}summary{cursor:pointer;font-weight:700}
+@media(max-width:600px){header{gap:8px;padding:8px 12px}.logo{font-size:18px;flex:1 0 50%}nav{order:3;width:100%;display:flex;justify-content:space-between}main{padding:16px 14px 180px}h1{font-size:23px}
+.stop,.stop:nth-child(odd),.stop:nth-child(even){align-self:stretch;width:auto;margin:0}.ring{width:74px;height:74px}.ring span{width:60px;height:60px;font-size:28px}.card{padding:15px}.row .btn{padding:12px 16px}}
+.foot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}button{touch-action:manipulation}
+</style></head><body>
+<header><span class="logo">⛵ Onderweg · Engels</span><nav><button data-t="home">Route</button><button data-t="grammar">Grammatica</button><button data-t="progress">Voortgang</button><button data-t="settings">⚙︎</button></nav><span class="stat" id="streak"></span><span class="stat" id="xp"></span></header>
+<main id="app"></main>
+<script>
+const CONCEPTS = {
+ present:{t:"Present simple: gewoontes en feiten",r:"Gebruik het hele werkwoord voor iets wat je vaak of altijd doet. Woorden als <b>usually, always, often</b> staan vóór het werkwoord, maar ná am/is/are.",ex:[["I usually get up at seven.","Ik sta meestal om zeven uur op."],["She is always late.","Zij is altijd te laat."]],tip:"Nederlands zegt ‘ik sta meestal op’, Engels zegt ‘I usually get up’: het bijwoord gaat vóór het werkwoord."},
+ third:{t:"He, she, it: werkwoord + s",r:"Bij <b>he, she, it</b> (of één persoon of ding) krijgt het werkwoord in de present simple een <b>s</b>. Let op: go → goes, watch → watches, study → studies, have → has.",ex:[["He works in a shop.","Hij werkt in een winkel."],["My sister has a dog.","Mijn zus heeft een hond."]],tip:"SHIT-regel: She, He, IT krijgt een s."},
+ dodoes:{t:"Vragen en ontkenningen met do / does",r:"Een vraag of ontkenning met een gewoon werkwoord maak je met <b>do</b> of <b>does</b> (he/she/it). Na does krijgt het werkwoord géén s meer.",ex:[["Do you speak English?","Spreek je Engels?"],["He doesn't drink coffee.","Hij drinkt geen koffie."]],tip:"Niet: ‘Speak you English?’ Wel: ‘Do you speak English?’"},
+ would:{t:"Beleefd vragen en bestellen",r:"Bestellen doe je met <b>I would like … (I'd like)</b> of <b>Can I have …?</b> Na ‘would like’ komt een ding, of <b>to + werkwoord</b>.",ex:[["I'd like a cup of tea.","Ik wil graag een kop thee."],["I'd like to pay.","Ik wil graag betalen."]],tip:"‘I want’ klinkt snel bot. ‘I'd like’ is beleefd."},
+ quant:{t:"A, an, some, any, much, many",r:"<b>a/an</b> voor één ding (an voor een klinkerklank). <b>some</b> in gewone zinnen, <b>any</b> in vragen en ontkenningen. <b>many</b> bij dingen die je kunt tellen, <b>much</b> bij dingen die je niet kunt tellen.",ex:[["How much is the bread?","Hoeveel kost het brood?"],["Do you have any apples?","Heb je appels?"]],tip:"How many apples? How much water?"},
+ there:{t:"There is / there are",r:"Voor ‘er is’ gebruik je <b>there is</b> (enkelvoud) en voor ‘er zijn’ <b>there are</b> (meervoud). In een vraag draai je om: <b>Is there …?</b>",ex:[["There is a bank near here.","Er is een bank hier in de buurt."],["Are there any shops?","Zijn er winkels?"]],tip:"‘It is a bank’ betekent ‘het is een bank’, niet ‘er is een bank’."},
+ prep:{t:"Voorzetsels van plaats en tijd",r:"Plaats: <b>next to</b> (naast), <b>opposite</b> (tegenover), <b>between</b> (tussen), <b>on the left</b> (links). Tijd: <b>at</b> + kloktijd, <b>on</b> + dag, <b>in</b> + maand of jaar.",ex:[["The station is opposite the hotel.","Het station is tegenover het hotel."],["See you on Monday at nine.","Tot maandag om negen uur."]],tip:"‘Op maandag’ = on Monday. ‘Om negen uur’ = at nine."},
+ cont:{t:"Present continuous: nu bezig",r:"Iets wat nu bezig is: <b>am / is / are + werkwoord-ing</b>. Ook voor vaste afspraken in de toekomst.",ex:[["I am waiting for the train.","Ik sta op de trein te wachten."],["We are leaving tomorrow.","We vertrekken morgen."]],tip:"Vergeet am/is/are niet: niet ‘I waiting’, wel ‘I am waiting’."},
+ goingto:{t:"Going to: plannen",r:"Plannen: <b>am / is / are going to + werkwoord</b>.",ex:[["I am going to visit Greece.","Ik ga Griekenland bezoeken."],["Are you going to stay long?","Blijf je lang?"]],tip:"Na ‘going to’ komt het hele werkwoord zonder -ing."},
+ past:{t:"Past simple: voorbij",r:"Iets wat klaar is (yesterday, last week): regelmatig werkwoord + <b>ed</b>. Veel werkwoorden zijn onregelmatig: go → went, see → saw, eat → ate, have → had, buy → bought, take → took.",ex:[["We stayed two nights.","We bleven twee nachten."],["I went to the beach.","Ik ging naar het strand."]],tip:"‘Ik ben gegaan’ = I went (niet: I am gone)."},
+ did:{t:"Was / were en did",r:"‘Zijn’ in het verleden: <b>I/he/she/it was</b>, <b>you/we/they were</b>. Vragen en ontkenningen met andere werkwoorden: <b>did / didn't + hele werkwoord</b>.",ex:[["Did you sleep well?","Heb je goed geslapen?"],["The room was not clean.","De kamer was niet schoon."]],tip:"Na did nooit de verleden tijd: ‘Did you go?’, niet ‘Did you went?’"}
+};
+// w: [engels, nederlands] · s: [nederlands, engels, concept, extra goede antwoorden] · g: [zin, [opties], goed, uitleg, concept]
+const LESSONS = [
+{id:"day",icon:"☀️",title:"Mijn dag",sub:"Routines · present simple",concepts:["present","third","dodoes"],
+ w:[["to get up","opstaan"],["breakfast","ontbijt"],["to work","werken"],["to cook","koken"],["to sleep","slapen"],["early","vroeg"],["late","laat"],["usually","meestal"],["evening","avond"],["to take a shower","douchen"]],
+ s:[["Ik sta meestal om zeven uur op.","I usually get up at seven.","present",["I usually get up at seven o'clock","I normally get up at seven"]],
+    ["Zij werkt in een winkel.","She works in a shop.","third",["She works in a store"]],
+    ["Spreek je Engels?","Do you speak English?","dodoes",[]],
+    ["Hij drinkt geen koffie.","He doesn't drink coffee.","dodoes",["He drinks no coffee"]],
+    ["Wij koken in de avond.","We cook in the evening.","present",["We cook in the evenings"]],
+    ["Mijn broer gaat vroeg naar bed.","My brother goes to bed early.","third",[]],
+    ["Hoe laat ontbijt je?","What time do you have breakfast?","dodoes",["When do you have breakfast","What time do you eat breakfast","When do you eat breakfast"]],
+    ["Ze kijkt 's avonds televisie.","She watches television in the evening.","third",["She watches TV in the evening","In the evening she watches television","In the evening she watches TV"]]],
+ g:[["He ___ up at six.",["get","gets","getting"],"gets","Bij he/she/it krijgt het werkwoord een s.","third"],
+    ["___ you like tea?",["Do","Does","Are"],"Do","Een vraag met een gewoon werkwoord begint met Do of Does; bij you is dat Do.","dodoes"],
+    ["She ___ not work on Sunday.",["do","does","is"],"does","Bij she gebruik je does, en het werkwoord blijft zonder s.","dodoes"],
+    ["I ___ breakfast at eight.",["have","has","having"],"have","Bij I gebruik je het hele werkwoord: have.","present"],
+    ["My friend ___ to school by bike.",["go","goes","gos"],"goes","‘My friend’ is één persoon (he/she). Na een o komt -es: goes.","third"],
+    ["He is ___ late.",["always","alway","ever"],"always","‘always’ (altijd) staat ná is.","present"]],
+ r:[{t:"Tom works in a bakery. He gets up at four o'clock in the morning. He starts work at five. In the afternoon he sleeps for one hour. In the evening he cooks dinner for his family.",q:[["Where does Tom work?",["In a bakery","In a hotel","In a school"],0],["When does he cook?",["In the morning","In the afternoon","In the evening"],2]]},
+    {t:"Sara is a nurse. She usually works at night, so she sleeps during the day. She has breakfast when her children come home from school. On Sundays she doesn't work.",q:[["When does Sara usually work?",["At night","In the morning","On Sundays"],0],["What does she do on Sundays?",["She works","She doesn't work","She goes to school"],1]]}]},
+{id:"shop",icon:"🛒",title:"In de winkel en het café",sub:"Bestellen · would like, some, any",concepts:["would","quant"],
+ w:[["bread","brood"],["cheese","kaas"],["apple","appel"],["water","water"],["bill","rekening"],["cup","kopje"],["price","prijs"],["cheap","goedkoop"],["expensive","duur"],["to pay","betalen"]],
+ s:[["Ik wil graag een kopje koffie.","I would like a cup of coffee.","would",["I would like a coffee"]],
+    ["Mag ik de rekening, alstublieft?","Can I have the bill, please?","would",["Could I have the bill please","May I have the bill please","Can I have the check please"]],
+    ["Hoeveel kost dit brood?","How much is this bread?","quant",["How much does this bread cost"]],
+    ["Heeft u appels?","Do you have any apples?","quant",["Do you have apples","Have you got any apples"]],
+    ["Ik wil graag met kaart betalen.","I would like to pay by card.","would",["I would like to pay with card","I would like to pay with a card"]],
+    ["Dat is te duur.","That is too expensive.","quant",["This is too expensive","It is too expensive"]],
+    ["Een fles water, alstublieft.","A bottle of water, please.","would",[]]],
+ g:[["I'd like ___ apple.",["a","an","some"],"an","‘apple’ begint met een klinkerklank, dus an.","quant"],
+    ["How ___ is the cheese?",["much","many","lot"],"much","Een prijs vraag je met How much.","quant"],
+    ["How ___ eggs do you need?",["much","many","some"],"many","Eieren kun je tellen, dus many.","quant"],
+    ["Do you have ___ milk?",["some","any","a"],"any","In een gewone vraag gebruik je any.","quant"],
+    ["I'd like ___ pay, please.",["to","for","—"],"to","Na would like + werkwoord komt to.","would"],
+    ["___ I have a glass of water?",["Can","Do","Am"],"Can","Beleefd vragen: Can I have …?","would"]],
+ r:[{t:"Waiter: Good afternoon. What would you like?\nAnna: I'd like a cheese sandwich and a cup of tea, please.\nWaiter: Would you like milk in your tea?\nAnna: No, thank you. How much is it?\nWaiter: Seven pounds fifty.",q:[["What does Anna order to drink?",["Coffee","Tea","Water"],1],["How much does she pay?",["£7.15","£5.70","£7.50"],2]]},
+    {t:"The market opens at nine. The fruit is fresh and cheap. The cheese is very good, but it is a little expensive. You can pay with cash or by card.",q:[["What is a little expensive?",["The fruit","The cheese","The bread"],1],["How can you pay?",["Only cash","Only by card","Cash or card"],2]]}]},
+{id:"way",icon:"🗺️",title:"De weg vragen",sub:"Richtingen · there is, voorzetsels",concepts:["there","prep"],
+ w:[["station","station"],["street","straat"],["left","links"],["right","rechts"],["straight on","rechtdoor"],["next to","naast"],["opposite","tegenover"],["near","dichtbij"],["far","ver"],["pharmacy","apotheek"]],
+ s:[["Waar is het station?","Where is the station?","prep",[]],
+    ["Is er een bank in de buurt?","Is there a bank near here?","there",["Is there a bank nearby","Is there a bank in the neighbourhood"]],
+    ["Ga rechtdoor en sla linksaf.","Go straight on and turn left.","prep",["Go straight ahead and turn left","Go straight and turn left"]],
+    ["De apotheek is naast de supermarkt.","The pharmacy is next to the supermarket.","prep",["The chemist is next to the supermarket"]],
+    ["Er zijn twee hotels in deze straat.","There are two hotels in this street.","there",["There are two hotels on this street"]],
+    ["Is het ver van hier?","Is it far from here?","prep",[]],
+    ["Het museum is tegenover het park.","The museum is opposite the park.","prep",["The museum is across from the park"]]],
+ g:[["There ___ a café on the corner.",["is","are","be"],"is","Eén café: there is.","there"],
+    ["There ___ many people here.",["is","are","am"],"are","‘people’ is meervoud: there are.","there"],
+    ["The bus leaves ___ ten o'clock.",["on","in","at"],"at","Bij een kloktijd gebruik je at.","prep"],
+    ["The museum is closed ___ Monday.",["on","at","in"],"on","Bij een dag gebruik je on.","prep"],
+    ["The bank is ___ the shop and the café.",["between","next","opposite to"],"between","‘tussen A en B’ = between A and B.","prep"],
+    ["___ there a toilet here?",["Is","Are","Has"],"Is","Vraag met één ding: Is there …?","there"]],
+ r:[{t:"To get to the hotel, leave the station and turn right. Walk straight on for five minutes. You will see a pharmacy. The hotel is opposite the pharmacy, next to a small park.",q:[["What do you do first after leaving the station?",["Turn left","Turn right","Take a bus"],1],["Where is the hotel?",["Opposite the pharmacy","Behind the station","Between two banks"],0]]},
+    {t:"Excuse me, is there a supermarket near here? Yes, there is one in Green Street. It is not far. Take the second street on the left. It is open until ten in the evening.",q:[["Which street do you take?",["The first on the right","The second on the left","The third on the left"],1],["Until what time is it open?",["Ten","Nine","Eleven"],0]]}]},
+{id:"travel",icon:"✈️",title:"Onderweg",sub:"Trein en vliegveld · -ing, going to",concepts:["cont","goingto"],
+ w:[["ticket","kaartje"],["luggage","bagage"],["flight","vlucht"],["platform","perron"],["to leave","vertrekken"],["to arrive","aankomen"],["delayed","vertraagd"],["passport","paspoort"],["seat","zitplaats"],["holiday","vakantie"]],
+ s:[["Ik wacht op de trein.","I am waiting for the train.","cont",[]],
+    ["De vlucht is vertraagd.","The flight is delayed.","cont",[]],
+    ["Ik ga Griekenland bezoeken.","I am going to visit Greece.","goingto",[]],
+    ["Van welk perron vertrekt de trein?","Which platform does the train leave from?","cont",["From which platform does the train leave","What platform does the train leave from"]],
+    ["We vertrekken morgen.","We are leaving tomorrow.","cont",["We leave tomorrow","Tomorrow we are leaving"]],
+    ["Ga je lang blijven?","Are you going to stay long?","goingto",["Are you going to stay for a long time"]],
+    ["Ik wil graag een retourtje naar Londen.","I would like a return ticket to London.","goingto",["I would like a return to London"]]],
+ g:[["Look! The bus ___ now.",["comes","is coming","coming"],"is coming","Het gebeurt nu: is + werkwoord-ing.","cont"],
+    ["We are ___ to take the train.",["go","going","goes"],"going","Plan: are going to + werkwoord.","goingto"],
+    ["I ___ packing my bag.",["am","is","do"],"am","Bij I hoort am.","cont"],
+    ["She is going to ___ a ticket.",["buy","buys","buying"],"buy","Na going to komt het hele werkwoord.","goingto"],
+    ["What ___ you doing?",["do","are","is"],"are","Vraag in de -ing-vorm: What are you doing?","cont"],
+    ["They ___ going to fly to Athens.",["are","is","am"],"are","Bij they hoort are.","goingto"]],
+ r:[{t:"Attention, please. The 10:15 train to Manchester is delayed by twenty minutes. It will now leave from platform six, not platform two. We are sorry for the delay.",q:[["Which platform does the train leave from?",["Two","Six","Ten"],1],["How late is the train?",["Ten minutes","Fifteen minutes","Twenty minutes"],2]]},
+    {t:"Hi Mum! We are at the airport. Our flight is on time. We are going to arrive at six. Peter is buying some coffee and I am watching the bags. See you tonight!",q:[["What is Peter doing?",["Watching the bags","Buying coffee","Sleeping"],1],["Is the flight delayed?",["Yes","No","We don't know"],1]]}]},
+{id:"hotel",icon:"🏨",title:"Hotel en weekend",sub:"Vertellen wat er was · past simple",concepts:["past","did"],
+ w:[["room","kamer"],["key","sleutel"],["beach","strand"],["yesterday","gisteren"],["last week","vorige week"],["clean","schoon"],["broken","kapot"],["towel","handdoek"],["to book","reserveren"],["to stay","verblijven"]],
+ s:[["Ik heb een kamer gereserveerd.","I booked a room.","past",["I have booked a room"]],
+    ["We gingen gisteren naar het strand.","We went to the beach yesterday.","past",["Yesterday we went to the beach"]],
+    ["Heb je goed geslapen?","Did you sleep well?","did",["Have you slept well"]],
+    ["De douche is kapot.","The shower is broken.","did",["The shower does not work"]],
+    ["De kamer was heel schoon.","The room was very clean.","did",[]],
+    ["Ik zag een mooie kerk.","I saw a beautiful church.","past",["I saw a nice church","I saw a pretty church"]],
+    ["We bleven drie nachten.","We stayed for three nights.","past",["We stayed three nights"]]],
+ g:[["Yesterday I ___ a museum.",["visit","visited","visiting"],"visited","Gisteren = voorbij: werkwoord + ed.","past"],
+    ["We ___ fish last night.",["eated","ate","eat"],"ate","eat is onregelmatig: ate.","past"],
+    ["Did you ___ the sea?",["saw","see","seen"],"see","Na did komt het hele werkwoord.","did"],
+    ["The rooms ___ small.",["was","were","did"],"were","Meervoud: were.","did"],
+    ["She ___ a new bag last week.",["buyed","bought","buys"],"bought","buy is onregelmatig: bought.","past"],
+    ["I ___ not have a towel.",["was","did","were"],"did","Ontkenning in het verleden: did not + werkwoord.","did"]],
+ r:[{t:"Last summer we stayed in a small hotel near the sea. Our room was clean but very warm. The first night the air conditioning was broken. The man at the desk repaired it the next morning.",q:[["Where was the hotel?",["In the city centre","Near the sea","In the mountains"],1],["What was broken?",["The shower","The key","The air conditioning"],2]]},
+    {t:"On Saturday I took the train to the coast. I walked along the beach and had lunch in a little restaurant. It rained in the afternoon, so I went home early.",q:[["How did the writer travel?",["By car","By train","By bike"],1],["Why did the writer go home early?",["It rained","The restaurant closed","The train was late"],0]]}]}
+];
+
+"use strict";
+const KEY="onderweg-engels-v1", DAY=864e5;
+const fresh=()=>({items:{},concepts:{},skills:{},xp:0,streak:0,last:null,today:0,goal:40,voice:"",rate:.95,placed:false});
+let S=fresh();
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const dstr=(d=new Date())=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+
+/* ---------- items ---------- */
+const ITEMS=[];
+LESSONS.forEach(l=>{
+ l.w.forEach((w,i)=>ITEMS.push({k:l.id+":w"+i,l,type:"w",en:w[0],nl:w[1]}));
+ l.s.forEach((s,i)=>ITEMS.push({k:l.id+":s"+i,l,type:"s",nl:s[0],en:s[1],c:s[2],alt:s[3]}));
+ l.g.forEach((g,i)=>ITEMS.push({k:l.id+":g"+i,l,type:"g",q:g[0],opts:g[1],a:g[2],why:g[3],c:g[4]}));
+ l.r.forEach((r,i)=>r.q.forEach((q,j)=>ITEMS.push({k:l.id+":r"+i+"-"+j,l,type:"r",text:r.t,q:q[0],opts:q[1],a:q[1][q[2]]})));
+});
+
+/* ---------- leermodel ---------- */
+const st=k=>S.items[k]||{s:0,n:0,w:0,due:0};
+const cscore=c=>S.concepts[c]??0.4;
+function priority(it){
+ const p=st(it.k); let v;
+ if(!p.n) v=2.2-p.s*0.3;                       // nieuw (instaptest kan voorsprong geven)
+ else v=(5-p.s)*0.45+(p.due<=Date.now()?1.2:-1.5)+Math.min(p.w,3)*0.3;
+ if(it.c) v+=(1-cscore(it.c))*1.2;             // zwakke grammatica vaker
+ return v+Math.random()*0.5;
+}
+function record(ex,ok){
+ const it=ex.item, p=Object.assign({},st(it.k));
+ p.n++;
+ if(ok){ if(!ex.retry) p.s=Math.min(5,p.s+(p.n===1?2:1)); }
+ else { p.w++; p.s=Math.max(0,p.s-2); }
+ p.due=Date.now()+[0,.01,1,3,7,21][p.s]*DAY;
+ S.items[it.k]=p;
+ if(it.c) S.concepts[it.c]=cscore(it.c)*0.75+(ok?0.25:0);
+ const sk=S.skills[ex.skill]||{ok:0,n:0}; sk.n++; if(ok)sk.ok++; S.skills[ex.skill]=sk;
+ save();
+}
+const mastery=l=>{const a=ITEMS.filter(i=>i.l===l);return Math.round(a.reduce((t,i)=>t+Math.min(st(i.k).s,4),0)/(a.length*4)*100)};
+function addXP(n){
+ const t=dstr();
+ if(S.last!==t){const y=dstr(new Date(Date.now()-DAY));S.streak=S.last===y?S.streak+1:1;S.today=0;S.last=t}
+ S.xp+=n;S.today+=n;save();
+}
+
+/* ---------- audio ---------- */
+let voices=[];
+const NOVELTY=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/;
+function loadVoices(){voices=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^en[-_]/i.test(v.lang)&&!NOVELTY.test(v.name))}
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function say(t,slow){
+ if(!window.speechSynthesis)return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t.replace(/\n/g," ").replace("___","blank"));
+ const v=voices.find(v=>v.name===S.voice)||voices.find(v=>/Daniel|Samantha|Kate|Serena/.test(v.name))||voices[0];
+ if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";
+ u.rate=slow?0.6:S.rate; speechSynthesis.speak(u);
+}
+
+/* ---------- antwoorden controleren ---------- */
+const NUM=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+function norm(s){
+ return s.toLowerCase().replace(/[’‘´`]/g,"'")
+  .replace(/\bcan't\b/g,"can not").replace(/\bcannot\b/g,"can not").replace(/\bwon't\b/g,"will not")
+  .replace(/n't\b/g," not").replace(/\bi'm\b/g,"i am").replace(/'re\b/g," are").replace(/'ve\b/g," have")
+  .replace(/'ll\b/g," will").replace(/'d\b/g," would")
+  .replace(/\b(he|she|it|that|there|what|where|who|how)'s\b/g,"$1 is")
+  .replace(/\btv\b/g,"television").replace(/\b(\d{1,2})\b/g,(m,n)=>NUM[n]??m)
+  .replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+}
+function dist(a,b){
+ const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }
+ return d[a.length][b.length];
+}
+const GRAMMAR_WORDS=new Set("a an the is are am was were do does did to in on at of for from go goes this these that".split(" "));
+function isTypo(u,e){
+ if(u===e)return false;
+ if(e.length<4||GRAMMAR_WORDS.has(u)||dist(u,e)!==1)return false;
+ return !(e===u+"s"||u===e+"s"||e===u+"d"||u===e+"d"); // -s en -ed zijn grammatica
+}
+function check(input,answers){
+ const u=norm(input).split(" ");
+ let best=null,bd=1e9;
+ for(const a of answers){
+  const e=norm(a).split(" ");
+  if(e.join(" ")===u.join(" "))return{ok:true};
+  if(e.length===u.length){
+   const diff=e.map((w,i)=>i).filter(i=>e[i]!==u[i]);
+   if(diff.length===1&&isTypo(u[diff[0]],e[diff[0]]))return{ok:true,note:`Let op de spelling: <b>${esc(e[diff[0]])}</b>.`};
+  }
+  const d=dist(u,e); if(d<bd){bd=d;best=e}
+ }
+ return{ok:false,hints:diagnose(u,best)};
+}
+function diagnose(u,e){
+ const h=[],miss=e.slice(),extra=[];
+ u.forEach(w=>{const i=miss.indexOf(w);i>=0?miss.splice(i,1):extra.push(w)});
+ if(!miss.length&&!extra.length)return["De woorden kloppen, maar de <b>volgorde</b> niet. In het Engels is de volgorde meestal: wie – doet – wat – waar – wanneer."];
+ const third=/\b(he|she|it|brother|sister|friend)\b/.test(e.join(" "));
+ const IRR={go:"went",see:"saw",eat:"ate",buy:"bought",take:"took",have:"had",sleep:"slept",leave:"left"};
+ for(const m of miss.slice()){
+  const s=extra.find(x=>m===x+"s"||m===x+"es");
+  if(s){h.push(third?`Bij he/she/it krijgt het werkwoord een s: <b>${m}</b>, niet ${s}.`:`Hier hoort een s: <b>${m}</b> (meervoud).`);continue}
+  const p=extra.find(x=>IRR[x]===m||m===x+"ed"||m===x+"d");
+  if(p){h.push(`Het is voorbij, dus verleden tijd: <b>${m}</b>, niet ${p}.`);continue}
+  const g=extra.find(x=>m===x+"ing");
+  if(g){h.push(`Hier hoort de -ing-vorm: <b>${m}</b>.`);continue}
+  if(["a","an","the"].includes(m))h.push(`Let op het lidwoord: <b>${m}</b> ontbreekt of is anders.`);
+  else if(["do","does","did"].includes(m))h.push(`Voor deze vraag of ontkenning heb je <b>${m}</b> nodig.`);
+  else if(["am","is","are","was","were"].includes(m))h.push(`Gebruik hier <b>${m}</b> (vorm van ‘to be’).`);
+  else if(["at","on","in","to","for","from","of"].includes(m))h.push(`Let op het voorzetsel: <b>${m}</b>.`);
+ }
+ if(!h.length){
+  if(miss.length)h.push(`Dit ontbreekt of is anders: <b>${esc(miss.join(", "))}</b>.`);
+  if(extra.length)h.push(`Dit hoort er niet: <b>${esc(extra.join(", "))}</b>.`);
+ }
+ return h;
+}
+
+/* ---------- oefeningen samenstellen ---------- */
+function makeEx(item,i){
+ const s=st(item.k).s, x={item};
+ if(item.type==="w"){
+  const kind=s<=1?["en2nl","listenpick"][i%2]:s<=3?["listenpick","nl2en"][i%2]:["typeword","speak"][i%2];
+  x.kind=kind;
+ } else if(item.type==="s") x.kind=s<=1?["build","listenbuild","speak"][i%3]:s<=3?["build","speak","dictate"][i%3]:["translate","dictate","speak"][i%3];
+ else x.kind=item.type==="g"?"gap":(i%2?"listenread":"read");
+ x.skill={en2nl:"Lezen",read:"Lezen",gap:"Schrijven",build:"Schrijven",translate:"Schrijven",typeword:"Schrijven",nl2en:"Lezen",listenpick:"Luisteren",listenbuild:"Luisteren",dictate:"Luisteren",listenread:"Luisteren",speak:"Spreken"}[x.kind];
+ return x;
+}
+function buildSession(pool,quota){
+ const out=[];
+ for(const [type,n] of Object.entries(quota)){
+  const off=Math.random()*6|0;
+  pool.filter(i=>i.type===type).map(i=>[priority(i),i]).sort((a,b)=>b[0]-a[0]).slice(0,n).forEach((p,i)=>out.push(makeEx(p[1],i+off)));
+ }
+ // elke les minstens één spreekoefening
+ if(!out.some(x=>x.kind==="speak")){const x=out.find(x=>x.item.type==="s");if(x){x.kind="speak";x.skill="Spreken"}}
+ return shuffle(out);
+}
+
+/* ---------- lesverloop ---------- */
+let L=null;
+function start(pool,title,quota){
+ L={title,q:buildSession(pool,quota||{w:4,s:5,g:3,r:2}),done:0,right:0,first:0,xp:0};
+ if(!L.q.length){alert("Er valt nog niets te herhalen. Doe eerst een les.");return home()}
+ L.total=L.q.length; next();
+}
+let current,answered,getAnswer;
+function next(){
+ window.speechSynthesis&&speechSynthesis.cancel(); stopMedia();
+ if(!L.q.length)return finish();
+ current=L.q[0];answered=false;render(current);
+}
+function shell(title,body){
+ app.innerHTML=`<div class="top"><button class="x" id="quit" title="Stoppen">✕</button><div class="progress"><i style="width:${L.done/L.total*100}%"></i></div></div>
+ <div style="margin-top:22px"><div class="mut">${current.skill}${current.retry?" · nog een keer":""}</div><h2>${title}</h2>${body}</div>
+ <div class="foot" id="foot"><div class="row"><button class="btn ghost" id="skip">Weet ik niet</button><button class="btn" id="go" disabled>Controleer</button></div></div>`;
+ $("#quit").onclick=home; $("#go").onclick=submit; $("#skip").onclick=()=>grade(false,[]);
+}
+const ready=v=>{if(!answered)$("#go").disabled=!v};
+const audioButtons=`<button class="speak" id="play" title="Luister">🔊</button><button class="speak slow" id="slow" title="Langzaam">🐢</button>`;
+function wireAudio(t){$("#play").onclick=()=>say(t);$("#slow").onclick=()=>say(t,true);setTimeout(()=>say(t),250)}
+function choices(opts){
+ let sel=null; getAnswer=()=>sel;
+ document.querySelectorAll(".opt").forEach((b,i)=>b.onclick=()=>{if(answered)return;sel=opts[i];document.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");ready(true)});
+}
+const optHTML=o=>o.map(t=>`<button class="opt">${esc(t)}</button>`).join("");
+function textInput(){
+ const i=$("#in"); getAnswer=()=>i.value; i.oninput=()=>ready(i.value.trim());
+ i.onkeydown=e=>{if(e.key==="Enter"&&i.value.trim()){e.preventDefault();e.stopPropagation();answered?advance():submit()}}; i.focus();
+}
+function others(item,field){
+ return shuffle(ITEMS.filter(x=>x.type===item.type&&x.l===item.l&&x.k!==item.k).map(x=>x[field])).slice(0,3);
+}
+function render(x){
+ const it=x.item,k=x.kind;
+ if(k==="en2nl"||k==="nl2en"||k==="listenpick"){
+  const field=k==="nl2en"?"en":"nl", opts=shuffle([it[field],...others(it,field)]);
+  shell(k==="en2nl"?`Wat betekent “${esc(it.en)}”?`:k==="nl2en"?`Hoe zeg je “${esc(it.nl)}”?`:"Wat hoor je?",(k==="listenpick"?audioButtons:"")+optHTML(opts));
+  x.correct=it[field];choices(opts);
+  if(k==="listenpick")wireAudio(it.en);
+ } else if(k==="gap"){
+  const opts=shuffle(it.opts);shell("Vul het juiste woord in",`<div class="card text">${esc(it.q)}</div>${optHTML(opts)}`);x.correct=it.a;choices(opts);
+ } else if(k==="read"||k==="listenread"){
+  const opts=shuffle(it.opts), listen=k==="listenread";
+  shell(listen?"Luister en beantwoord de vraag":"Lees en beantwoord de vraag",
+   (listen?`<div>${audioButtons}</div><details><summary>Tekst tonen</summary><div class="card text">${esc(it.text)}</div></details>`:`<div class="card text">${esc(it.text)}</div>`)+`<p><b>${esc(it.q)}</b></p>${optHTML(opts)}`);
+  x.correct=it.a;choices(opts);if(listen)wireAudio(it.text);
+ } else if(k==="build"||k==="listenbuild"){
+  const words=it.en.replace(/[.?!,]/g,"").split(" ");
+  const pool=ITEMS.filter(i=>i.type==="s"&&i.l===it.l&&i.k!==it.k).flatMap(i=>i.en.replace(/[.?!,]/g,"").split(" ")).filter(w=>!words.includes(w));
+  const tiles=shuffle([...words,...shuffle([...new Set(pool)]).slice(0,3)]);
+  shell(k==="build"?"Maak de zin in het Engels":"Luister en bouw de zin",(k==="build"?`<div class="card text">${esc(it.nl)}</div>`:`<div>${audioButtons}</div>`)+
+   `<div class="answer" id="ans"></div><div>${tiles.map((w,i)=>`<button class="tile" data-i="${i}">${esc(w)}</button>`).join("")}</div>`);
+  const picked=[];getAnswer=()=>picked.map(i=>tiles[i]).join(" ");
+  const draw=()=>{$("#ans").innerHTML=picked.map((t,n)=>`<button class="tile" data-n="${n}">${esc(tiles[t])}</button>`).join("");
+   document.querySelectorAll("#ans .tile").forEach(b=>b.onclick=()=>{if(answered)return;const [t]=picked.splice(+b.dataset.n,1);document.querySelector(`[data-i="${t}"]`).classList.remove("used");draw()});ready(picked.length)};
+  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{if(answered)return;picked.push(+b.dataset.i);b.classList.add("used");draw()});
+  if(k==="listenbuild")wireAudio(it.en);
+ } else if(k==="translate"||k==="dictate"||k==="typeword"){
+  shell(k==="dictate"?"Typ wat je hoort":"Schrijf in het Engels",(k==="dictate"?`<p>${audioButtons}</p>`:`<div class="card text">${esc(it.nl)}</div>`)+`<input type="text" id="in" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Typ in het Engels">`);
+  textInput();if(k==="dictate")wireAudio(it.en);
+ } else renderSpeak(x);
+}
+
+/* ---------- spreken ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,recorder=null,stream=null;
+function stopMedia(){
+ try{rec&&rec.abort()}catch(e){} rec=null;
+ try{recorder&&recorder.state!=="inactive"&&recorder.stop()}catch(e){} recorder=null;
+ stream&&stream.getTracks().forEach(t=>t.stop()); stream=null;
+}
+function renderSpeak(x){
+ const it=x.item;
+ shell("Zeg dit hardop",`<div class="card text"><b>${esc(it.en)}</b><br><span class="mut">${esc(it.nl)}</span></div>
+ <p>${audioButtons}<button class="speak" id="mic" title="Spreek" style="background:var(--coral)">🎤</button></p><div id="heard" class="mut">Luister eerst, klik dan op de microfoon.</div><div id="alt"></div>`);
+ wireAudio(it.en);
+ $("#skip").textContent="Ik kan nu niet spreken";
+ $("#skip").onclick=()=>{L.q.shift();L.total--;next()};
+ $("#go").style.display="none";
+ $("#mic").onclick=()=>SR?listen(x):selfCheck(x);
+ if(!SR)$("#heard").textContent="Automatisch nakijken lukt niet in deze browser. Klik op de microfoon om jezelf op te nemen.";
+}
+function listen(x){
+ if(rec){rec.stop();return}
+ const target=norm(x.item.en).split(" ");
+ rec=new SR();rec.lang="en-GB";rec.interimResults=false;rec.maxAlternatives=4;
+ let got=false;
+ $("#heard").textContent="Ik luister…";
+ rec.onresult=e=>{got=true;
+  let best={sc:-1};
+  for(const a of e.results[0]){const h=norm(a.transcript).split(" ");const left=h.slice();
+   const hits=target.map(w=>{const i=left.indexOf(w);if(i>=0){left.splice(i,1);return true}return false});
+   const sc=hits.filter(Boolean).length/target.length;if(sc>best.sc)best={sc,hits,text:a.transcript}}
+  const html=target.map((w,i)=>`<span class="${best.hits[i]?"w-ok":"w-no"}">${esc(w)}</span>`).join(" ");
+  $("#heard").innerHTML=`Ik hoorde: “${esc(best.text)}”<br>${html}`;
+  if(best.sc>=0.75)grade(true,[],"Goed verstaanbaar!");
+  else{$("#heard").innerHTML+=`<br>Luister nog eens en probeer de rood onderstreepte woorden opnieuw.`;x.tries=(x.tries||0)+1;if(x.tries>=3)grade(false,["Oefen de rode woorden rustig met de 🐢-knop."])}
+ };
+ rec.onerror=e=>{got=true;$("#heard").textContent=e.error==="no-speech"?"Ik hoorde niets. Probeer het nog eens.":"Spraakherkenning werkt nu niet ("+e.error+"). Je kunt jezelf opnemen en vergelijken.";if(e.error!=="no-speech")selfButton(x)};
+ rec.onend=()=>{rec=null;if(!got&&$("#heard"))$("#heard").textContent="Ik hoorde niets. Probeer het nog eens."};
+ try{rec.start()}catch(e){rec=null;selfButton(x)}
+}
+function selfButton(x){$("#alt").innerHTML=`<button class="btn ghost" id="self">Neem jezelf op</button>`;$("#self").onclick=()=>selfCheck(x)}
+async function selfCheck(x){
+ if(recorder&&recorder.state==="recording"){recorder.stop();return}
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(current!==x){stopMedia();return}
+  const chunks=[];recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>chunks.push(e.data);
+  recorder.onstop=()=>{stream&&stream.getTracks().forEach(t=>t.stop());if(current!==x||answered)return;
+   const url=URL.createObjectURL(new Blob(chunks,{type:chunks[0]&&chunks[0].type}));
+   $("#heard").innerHTML="Vergelijk jouw opname met het voorbeeld.";
+   $("#alt").innerHTML=`<audio controls src="${url}"></audio><p><button class="btn" id="y">Klonk goed</button> <button class="btn ghost" id="n">Nog oefenen</button></p>`;
+   $("#y").onclick=()=>grade(true,[]);$("#n").onclick=()=>grade(false,[])};
+  recorder.start();$("#heard").textContent="Opname loopt. Klik nogmaals op de microfoon om te stoppen.";
+  $("#mic").onclick=()=>selfCheck(x);
+ }catch(e){$("#heard").textContent="Geen toegang tot de microfoon. Zeg de zin hardop en beoordeel jezelf.";
+  $("#alt").innerHTML=`<p><button class="btn" id="y">Ging goed</button> <button class="btn ghost" id="n">Nog oefenen</button></p>`;
+  $("#y").onclick=()=>grade(true,[]);$("#n").onclick=()=>grade(false,[])}
+}
+
+/* ---------- nakijken ---------- */
+function submit(){
+ if(answered||$("#go").disabled)return;
+ const x=current,it=x.item,a=getAnswer();
+ if(x.correct!==undefined)return grade(a===x.correct,[]);
+ const answers=x.kind==="dictate"?[it.en]:[it.en,...(it.alt||[])];
+ if(it.type==="w"&&it.en.startsWith("to "))answers.push(it.en.slice(3));
+ const r=check(a,answers);
+ grade(r.ok,r.hints||[],r.note);
+}
+function grade(ok,hints,note){
+ if(answered)return;answered=true;
+ const x=current,it=x.item;
+ record(x,ok);
+ const right=x.correct!==undefined?x.correct:it.en;
+ let extra="";
+ if(!ok){
+  if(it.why)extra+=`<div class="rule">${esc(it.why)}</div>`;
+  if(hints.length)extra+=`<div class="rule">${hints.join("<br>")}</div>`;
+  if(it.c){const c=CONCEPTS[it.c];extra+=`<details ${it.why||hints.length?"":"open"}><summary>Grammatica: ${c.t}</summary><div class="rule">${c.r}<br><br>${c.ex.map(e=>`<i>${e[0]}</i> – ${e[1]}`).join("<br>")}<br><br>💡 ${c.tip}</div></details>`}
+  if(it.type==="r")extra+=`<div class="rule text">${esc(it.text)}</div>`;
+ }
+ const f=$("#foot");f.className="foot "+(ok?"ok":"no");
+ f.innerHTML=`<div><div class="row"><div><b>${ok?"✅ "+(note&&!/spelling/.test(note)?note:"Goed zo!"):"❌ Nog niet helemaal"}</b><br>${ok?(note&&/spelling/.test(note)?note:""):"Het goede antwoord: <b>"+esc(right)+"</b>"}</div><button class="btn" id="cont">Verder</button></div>${extra}</div>`;
+ $("#cont").onclick=advance;$("#cont").focus();
+}
+function advance(){
+ const x=L.q.shift(),ok=$("#foot").classList.contains("ok");
+ if(ok){L.done++;L.xp+=x.retry?1:2;if(!x.retry)L.first++}
+ else{ x.fails=(x.fails||0)+1; if(x.fails<2){x.retry=true;x.tries=0;L.q.push(x)} else L.done++ }
+ next();
+}
+function finish(){
+ addXP(L.xp);
+ const pct=Math.round(L.first/L.total*100);
+ app.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:64px">${pct>=80?"🏆":"🌱"}</div><h1>Les klaar</h1>
+ <p>${L.first} van ${L.total} in één keer goed (${pct}%) · +${L.xp} XP</p><p class="mut">Wat fout ging komt binnenkort terug. Wat je beheerst zie je minder vaak.</p>
+ <button class="btn" id="home">Terug naar de route</button></div>`;
+ $("#home").onclick=home;L=null;
+}
+
+/* ---------- instaptest ---------- */
+function placement(){
+ const qs=LESSONS.flatMap(l=>l.concepts.length>2?l.concepts.map(c=>ITEMS.find(i=>i.l===l&&i.c===c&&i.type==="g")):l.concepts.map(c=>ITEMS.find(i=>i.l===l&&i.c===c&&i.type==="g")));
+ let n=0;const res={};
+ const step=()=>{
+  if(n>=qs.length){
+   for(const [c,ok] of Object.entries(res)){S.concepts[c]=ok?0.85:0.2;if(ok)ITEMS.filter(i=>i.c===c&&!st(i.k).n).forEach(i=>S.items[i.k]={s:2,n:0,w:0,due:0})}
+   S.placed=true;save();
+   const weak=Object.entries(res).filter(r=>!r[1]).map(r=>CONCEPTS[r[0]].t);
+   app.innerHTML=`<div class="card"><h1>Instaptest klaar</h1><p>${qs.length-weak.length} van ${qs.length} goed.</p>${weak.length?`<p>Hier gaan we extra op oefenen:</p><ul>${weak.map(w=>`<li>${w}</li>`).join("")}</ul>`:"<p>Sterk! Je krijgt meteen moeilijkere oefenvormen.</p>"}<button class="btn" id="home">Naar de route</button></div>`;
+   $("#home").onclick=home;return}
+  const q=qs[n],opts=shuffle(q.opts);
+  app.innerHTML=`<div class="top"><button class="x" id="quit">✕</button><div class="progress"><i style="width:${n/qs.length*100}%"></i></div></div><h2 style="margin-top:22px">Instaptest</h2><div class="card text">${esc(q.q)}</div>${optHTML(opts)}<button class="opt mut">Weet ik niet</button>`;
+  $("#quit").onclick=home;
+  document.querySelectorAll(".opt").forEach((b,i)=>b.onclick=()=>{res[q.c]=opts[i]===q.a;n++;step()});
+ };step();
+}
+
+/* ---------- schermen ---------- */
+function header(tab){
+ $("#xp").textContent="⭐ "+S.xp; const alive=S.last===dstr()||S.last===dstr(new Date(Date.now()-DAY));
+ $("#streak").textContent="🔥 "+(alive?S.streak:0);
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+}
+function home(){
+ stopMedia();window.speechSynthesis&&speechSynthesis.cancel();L=null;header("home");
+ const due=ITEMS.filter(i=>st(i.k).n&&st(i.k).due<=Date.now());
+ const rec=LESSONS.find(l=>mastery(l)<60);
+ const today=S.last===dstr()?S.today:0;
+ app.innerHTML=`<h1>Hello! Waar gaan we heen?</h1><div class="bar"><b>Dagdoel ${today}/${S.goal} XP</b><div class="progress"><i style="width:${Math.min(100,today/S.goal*100)}%"></i></div></div>
+ ${S.placed?"":`<div class="card row"><div><b>Eerst een korte instaptest?</b><br><span class="mut">11 vragen, zodat de app weet waar je staat.</span></div><button class="btn" id="place">Start test</button></div>`}
+ ${due.length?`<div class="card row"><div><b>Slim herhalen</b><br><span class="mut">${due.length} onderdelen zijn aan herhaling toe.</span></div><button class="btn" id="review">Herhaal</button></div>`:""}
+ <div class="path">${LESSONS.map((l,i)=>`<button class="stop" data-l="${i}"><span class="ring" style="--p:${mastery(l)}"><span>${l.icon}</span></span><span><b>${l.title}</b>${l===rec?' <span class="badge">volgende</span>':""}<br><span class="mut">${l.sub} · ${mastery(l)}%</span></span></button>`).join("")}</div>`;
+ $("#place")&&($("#place").onclick=placement);
+ $("#review")&&($("#review").onclick=()=>start(ITEMS.filter(i=>st(i.k).n),"Herhalen"));
+ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const l=LESSONS[+b.dataset.l];start(ITEMS.filter(i=>i.l===l),l.title)});
+}
+function grammar(){
+ stopMedia();L=null;header("grammar");
+ app.innerHTML=`<h1>Grammatica</h1>`+Object.values(CONCEPTS).map(c=>`<details class="card"><summary>${c.t}</summary><p>${c.r}</p>${c.ex.map(e=>`<p><button class="tile" data-say="${esc(e[0])}">🔊</button> <i>${e[0]}</i><br><span class="mut">${e[1]}</span></p>`).join("")}<p>💡 ${c.tip}</p></details>`).join("");
+ document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
+}
+function progress(){
+ stopMedia();L=null;header("progress");
+ const bar=(n,p,t)=>`<div class="bar"><b>${n}</b><div class="progress"><i style="width:${p}%"></i></div><span class="mut">${t}</span></div>`;
+ const seen=ITEMS.filter(i=>st(i.k).n), known=seen.filter(i=>st(i.k).s>=4), hard=seen.filter(i=>st(i.k).w&&st(i.k).s<3);
+ app.innerHTML=`<h1>Voortgang</h1><p>${known.length} onderdelen beheerst · ${seen.length} geoefend · ${ITEMS.length} totaal</p>
+ <div class="card"><h2>Vaardigheden</h2>${["Lezen","Luisteren","Schrijven","Spreken"].map(n=>{const s=S.skills[n];return bar(n,s?s.ok/s.n*100:0,s?Math.round(s.ok/s.n*100)+"%":"–")}).join("")}</div>
+ <div class="card"><h2>Grammatica</h2>${Object.entries(CONCEPTS).map(([k,c])=>bar(c.t,(k in S.concepts)?cscore(k)*100:0,(k in S.concepts)?Math.round(cscore(k)*100)+"%":"–")).join("")}</div>
+ ${hard.length?`<div class="card"><h2>Nog lastig</h2>${hard.slice(0,10).map(i=>`<p>${esc(i.type==="g"?i.q.replace("___","["+i.a+"]"):i.type==="r"?i.q:i.en+" — "+i.nl)}</p>`).join("")}</div>`:""}`;
+}
+function settings(){
+ stopMedia();L=null;header("settings");loadVoices();
+ app.innerHTML=`<h1>Instellingen</h1><div class="card"><p>Stem<br><select id="voice"><option value="">Automatisch</option>${voices.map(v=>`<option ${v.name===S.voice?"selected":""} value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join("")}</select> <button class="tile" id="test">🔊 test</button></p>
+ <p>Spreeksnelheid<br><select id="rate">${[[.8,"Rustig"],[.95,"Normaal"],[1.1,"Vlot"]].map(r=>`<option value="${r[0]}" ${S.rate==r[0]?"selected":""}>${r[1]}</option>`).join("")}</select></p>
+ <p>Dagdoel<br><select id="goal">${[20,40,80].map(g=>`<option ${S.goal==g?"selected":""}>${g}</option>`).join("")}</select> XP</p></div>
+ <div class="card"><h2>Voortgang bewaren</h2><p class="mut">Je voortgang staat in deze browser. Maak af en toe een reservekopie.</p><button class="btn ghost" id="exp">Exporteer</button> <label class="btn ghost" style="display:inline-block">Importeer<input type="file" id="imp" accept=".json" hidden></label> <button class="btn ghost" id="reset">Wis alles</button></div>`;
+ $("#voice").onchange=e=>{S.voice=e.target.value;save()};$("#rate").onchange=e=>{S.rate=+e.target.value;save()};$("#goal").onchange=e=>{S.goal=+e.target.value;save()};
+ $("#test").onclick=()=>say("Hello, nice to meet you.");
+ $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="engels-voortgang.json";a.click()};
+ $("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.items)throw 0;S=Object.assign(fresh(),d);save();home()}catch(_){alert("Dit is geen voortgangsbestand van deze app.")}})};
+ $("#reset").onclick=()=>{if(confirm("Alle voortgang wissen?")){S=fresh();save();home()}};
+}
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Enter"||!L||e.target.tagName==="BUTTON"||e.target.tagName==="SUMMARY")return;
+ e.preventDefault(); if(answered)advance(); else submit();
+});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>({home,grammar,progress,settings}[b.dataset.t])());
+home();
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
